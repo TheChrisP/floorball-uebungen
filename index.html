@@ -6,10 +6,11 @@
 <title>Floorball Training // Floorball-Übungen als PDF</title>
 <meta name="description" content="Jeden Tag eine Floorball-Übung als Reel und als Übungsblatt zum Ausdrucken. Kostenlos für Trainer und Übungsleiter.">
 <script>if (/(^|[#&])(thema|alter|niveau|q|sort|seite)=/.test(location.hash.slice(1))) location.replace("/uebungen/" + location.search + location.hash);</script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
-  @font-face { font-family: "Anton"; src: url("/Anton.woff2"); }
+
+  @font-face { font-family: "Anton"; src: url("/Anton.woff2") format("woff2"); font-display: swap; }
+  @font-face { font-family: "Inter"; src: url("/Inter.woff2") format("woff2"); font-weight: 100 900; font-display: swap; }
+  @font-face { font-family: "JetBrains Mono"; src: url("/JetBrainsMono.woff2") format("woff2"); font-weight: 400; font-display: swap; }
   :root { --bg: #0c0c0c; --fg: #f4f4f4; --mute: #9a9a9a; --line: rgba(255,255,255,.18); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; }
@@ -86,6 +87,11 @@
     .tiles.age { grid-template-columns: 1fr; }
     .sheet img { max-width: 420px; margin: 8px auto 0; }
   }
+
+  footer { flex-wrap: wrap; gap: 8px 16px; }
+  footer a { color: inherit; text-decoration: none; }
+  footer a:hover { color: var(--fg); }
+  .flinks { display: flex; flex-wrap: wrap; gap: 16px; }
 </style>
 <script>(function () { try {
   var q = location.search; if (/nicht-zaehlen/.test(q)) localStorage.setItem("noCount", "1"); else if (/[?&]zaehlen/.test(q)) localStorage.removeItem("noCount");
@@ -178,7 +184,7 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
     <div class="cta"><a class="pri" href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">Auf Instagram folgen</a><a class="sec" href="/uebungen/">Zu den Übungen</a></div>
   </div>
 
-  <footer class="mono"><span>Übung des Tages</span><a href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">@floorball_uebungen</a></footer>
+  <footer class="mono"><span>Übung des Tages</span><span class="flinks"><a href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">@floorball_uebungen</a></span></footer>
 </div>
 <script>
 document.addEventListener("click", function (e) {
