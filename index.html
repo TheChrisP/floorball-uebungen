@@ -3,69 +3,88 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Floorball Training // Übungen als PDF</title>
-<meta name="description" content="Floorball-Übungen zum Ausdrucken für Trainer und Übungsleiter.">
+<title>Floorball Training // Floorball-Übungen als PDF</title>
+<meta name="description" content="Jeden Tag eine Floorball-Übung als Reel und als Übungsblatt zum Ausdrucken. Kostenlos für Trainer und Übungsleiter.">
+<script>if (/(^|[#&])(thema|alter|niveau|q|sort|seite)=/.test(location.hash.slice(1))) location.replace("/uebungen/" + location.search + location.hash);</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <style>
-  @font-face { font-family: "Anton"; src: url("Anton.woff2"); }
+  @font-face { font-family: "Anton"; src: url("/Anton.woff2"); }
   :root { --bg: #0c0c0c; --fg: #f4f4f4; --mute: #9a9a9a; --line: rgba(255,255,255,.18); }
   * { box-sizing: border-box; }
   body { margin: 0; background: var(--bg); color: var(--fg); font-family: Inter, system-ui, sans-serif; }
   .wrap { max-width: 960px; margin: 0 auto; padding: 24px 16px 48px; }
   .mono { font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; font-size: 12px; letter-spacing: .03em; color: var(--mute); }
-  header { display: flex; justify-content: space-between; border-bottom: 1px solid var(--line); padding-bottom: 12px; font-weight: 800; text-transform: uppercase; font-size: 13px; }
   h1, h2 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; line-height: .95; margin: 0; }
-  h1 { font-size: clamp(44px, 11vw, 96px); margin: 28px 0 8px; }
-  h1 b { color: var(--mute); font-weight: 400; }
-  .lead { max-width: 560px; color: #cfcfcf; line-height: 1.5; margin: 0 0 32px; }
-  .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 16px; }
-  .card { display: block; color: inherit; text-decoration: none; border: 1px solid var(--line); background: #151515; }
-  .card img { display: block; width: 100%; aspect-ratio: 210/150; object-fit: cover; object-position: top; background: #fff; }
-  .meta { padding: 14px 16px 16px; }
-  .meta h2 { font-size: 28px; margin: 6px 0 10px; }
-  .meta ul { list-style: none; padding: 0; margin: 0 0 14px; display: flex; gap: 16px; }
-  .meta li span { display: block; font-size: 10px; }
-  .meta li { color: var(--fg); }
-  .btn { display: inline-block; background: var(--fg); color: var(--bg); font-weight: 800; text-transform: uppercase; font-size: 13px; padding: 8px 14px; }
-  .card .main:hover .btn { background: #fff; }
+  h1 b, h2 b { color: var(--mute); font-weight: 400; }
+  .lead { color: #cfcfcf; line-height: 1.5; }
   footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between; }
+  footer a { color: inherit; text-decoration: none; }
 
-  .card[hidden] { display: none; }
-  .card { position: relative; }
-  .card .main { display: block; color: inherit; text-decoration: none; }
-  .card .reel { position: absolute; right: 16px; bottom: 16px; font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase;
-    font-size: 12px; letter-spacing: .03em; color: var(--fg); text-decoration: none; border: 1px solid var(--line); padding: 8px 10px; }
-  .card .reel::before { content: "\25B6\FE0E  "; font-size: 10px; }
-  .card .reel:hover { border-color: var(--fg); }
-  .card .btn { display: block; width: max-content; line-height: 18px; }
-  .card .reel { line-height: 18px; padding: 7px 10px; }
-  .tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
-  .tools input { flex: 1 1 220px; min-width: 0; background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 9px 12px;
-    font: 14px Inter, system-ui, sans-serif; border-radius: 0; -webkit-appearance: none; }
-  .tools input:focus { outline: none; border-color: var(--fg); }
-  .tools input::placeholder { color: var(--mute); }
-  .tools .chips { flex: 0 0 auto; }
-  .filters { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0 12px; margin: 0 0 20px; display: grid; gap: 10px; }
-  .frow { display: flex; align-items: center; gap: 12px; }
-  .frow > .mono { flex: 0 0 56px; }
-  .chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .filters button, .pager button { font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase; font-size: 12px; letter-spacing: .03em;
-    background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 6px 10px; cursor: pointer; white-space: nowrap; }
-  .filters button:hover, .pager button:hover { border-color: var(--fg); }
-  .filters button.on, .pager button.on { background: var(--fg); color: var(--bg); border-color: var(--fg); }
-  .fstat { display: flex; justify-content: space-between; align-items: center; min-height: 28px; }
-  .fstat #count { color: var(--fg); }
-  .fstat button { border: 0; padding: 4px 0; color: var(--mute); text-decoration: underline; }
-  .pager { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; margin-top: 28px; }
-  .pager button[disabled] { opacity: .3; cursor: default; border-color: var(--line); }
-  .tags { display: flex; flex-wrap: wrap; gap: 6px; margin: -4px 0 12px; }
-  .tags span { border: 1px solid var(--line); padding: 2px 6px; font-size: 10px; color: #cfcfcf; }
-  @media (max-width: 600px) {
-    .frow { display: block; }
-    .frow > .mono { display: block; margin-bottom: 6px; }
-    .chips { gap: 6px; }
-    .filters button { padding: 6px 8px; font-size: 11px; }
+  header { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid var(--line); padding-bottom: 12px; font-weight: 800; text-transform: uppercase; font-size: 13px; gap: 12px; }
+  header .logo { color: var(--fg); text-decoration: none; white-space: nowrap; }
+  header nav { display: flex; gap: 4px; }
+  header nav a { font-family: "JetBrains Mono", ui-monospace, monospace; font-weight: 400; font-size: 12px; letter-spacing: .03em; color: var(--mute);
+    text-decoration: none; padding: 6px 10px; border: 1px solid transparent; white-space: nowrap; }
+  header nav a:hover { color: var(--fg); }
+  header nav a.on { color: var(--bg); background: var(--fg); }
+
+  .kicker { margin: 40px 0 0; }
+  .hero h1 { font-size: clamp(48px, 12vw, 112px); margin: 14px 0 16px; }
+  .hero .lead { font-size: 17px; max-width: 620px; margin-bottom: 28px; }
+  .cta { display: flex; flex-wrap: wrap; gap: 10px; }
+  .cta a { text-decoration: none; font-weight: 800; text-transform: uppercase; font-size: 14px; padding: 13px 18px; border: 1px solid var(--fg); }
+  .cta .pri { background: var(--fg); color: var(--bg); }
+  .cta .sec { color: var(--fg); }
+  .cta a:hover { background: #fff; color: var(--bg); }
+  .stats { display: grid; grid-template-columns: repeat(4, 1fr); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); margin: 48px 0; }
+  .stats div { padding: 18px 16px; border-left: 1px solid var(--line); }
+  .stats div:first-child { border-left: 0; padding-left: 0; }
+  .stats b { display: block; font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: clamp(36px, 7vw, 56px); line-height: 1; }
+  section { margin: 56px 0; }
+  .sh { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; border-bottom: 1px solid var(--line); padding-bottom: 10px; margin-bottom: 20px; }
+  .sh h2 { font-size: clamp(30px, 6vw, 44px); }
+  .sh a { color: var(--mute); text-decoration: none; white-space: nowrap; }
+  .sh a:hover { color: var(--fg); }
+  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .steps div { border: 1px solid var(--line); padding: 18px; background: #151515; }
+  .steps b { font-family: Anton, Impact, sans-serif; font-weight: 400; font-size: 44px; color: var(--mute); display: block; line-height: 1; }
+  .steps h3, .feat h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 26px; margin: 10px 0 8px; line-height: 1; }
+  .steps p, .feat p, .sheet li { color: #cfcfcf; line-height: 1.5; margin: 0; font-size: 15px; }
+  .feat { display: grid; grid-template-columns: 1.15fr 1fr; gap: 24px; align-items: center; border: 1px solid var(--line); background: #151515; padding: 16px; }
+  .feat img { width: 100%; display: block; background: #fff; aspect-ratio: 210/165; object-fit: cover; object-position: top; }
+  .feat h3 { font-size: clamp(34px, 6vw, 52px); margin: 8px 0 12px; }
+  .feat ul { list-style: none; padding: 0; margin: 16px 0 20px; display: grid; grid-template-columns: 1fr 1fr; gap: 10px 16px; }
+  .feat li span { display: block; font-size: 10px; }
+  .feat li { color: var(--fg); }
+  .feat .cta a { font-size: 13px; padding: 10px 14px; }
+  .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  .mini a { display: block; color: inherit; text-decoration: none; border: 1px solid var(--line); background: #151515; }
+  .mini img { display: block; width: 100%; aspect-ratio: 210/130; object-fit: cover; object-position: top; background: #fff; }
+  .mini div { padding: 12px 14px 14px; }
+  .mini h3 { font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1; margin: 6px 0 0; }
+  .mini a:hover, .tiles a:hover { border-color: var(--fg); }
+  .tiles { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; }
+  .tiles.age { grid-template-columns: repeat(3, 1fr); }
+  .tiles a { display: block; color: var(--fg); text-decoration: none; border: 1px solid var(--line); padding: 16px; min-height: 96px; }
+  .tiles b { display: block; font-family: Anton, Impact, sans-serif; font-weight: 400; text-transform: uppercase; font-size: 24px; line-height: 1; margin-bottom: 8px; }
+  .tiles p { color: #cfcfcf; font-size: 14px; line-height: 1.45; margin: 8px 0 0; }
+  .sheet { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: center; }
+  .sheet ol { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+  .sheet li { counter-increment: s; padding: 12px 0 12px 44px; border-bottom: 1px solid var(--line); position: relative; }
+  .sheet li::before { content: counter(s, decimal-leading-zero); position: absolute; left: 0; top: 12px; font-family: "JetBrains Mono", ui-monospace, monospace; color: var(--mute); font-size: 13px; }
+  .sheet li strong { color: var(--fg); display: block; }
+  .sheet img { width: 100%; display: block; background: #fff; transform: rotate(-2deg); box-shadow: 0 20px 50px rgba(0,0,0,.6); }
+  .band { border: 1px solid var(--fg); padding: 28px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap; }
+  .band h2 { font-size: clamp(30px, 6vw, 48px); }
+  @media (max-width: 760px) {
+    .stats { grid-template-columns: 1fr 1fr; }
+    .stats div:nth-child(3) { border-left: 0; padding-left: 0; }
+    .stats div:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .steps, .mini, .feat, .sheet { grid-template-columns: 1fr; }
+    .tiles { grid-template-columns: 1fr 1fr; }
+    .tiles.age { grid-template-columns: 1fr; }
+    .sheet img { max-width: 420px; margin: 8px auto 0; }
   }
 </style>
 <script>(function () { try {
@@ -76,665 +95,90 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
 </head>
 <body>
 <div class="wrap">
-  <header><span>// Floorball Training</span><span class="mono">50 Übungen</span></header>
-  <h1>Übungen <b>//</b> als PDF</h1>
-  <p class="lead">Jede Übung aus den Reels als Übungsblatt zum Ausdrucken: Aufbau, Ablauf, Tipps und Steigerung. Kostenlos für Trainer und Übungsleiter.</p>
-  <div class="filters" id="filter"><div class="tools"><input type="search" id="q" placeholder="Übung suchen, z. B. Doppelpass, Torhüter, 3 gegen 2" aria-label="Übung suchen" autocomplete="off"><div class="chips" id="sort"><button type="button" data-s="neu" class="on">Neueste</button><button type="button" data-s="beliebt">Beliebteste</button></div></div><div class="frow" data-group="thema"><span class="mono">Thema</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="passen">Passen</button><button type="button" data-v="schiessen">Torabschluss</button><button type="button" data-v="stock">Stockhandling</button><button type="button" data-v="spielform">Spielformen</button><button type="button" data-v="taktik">Taktik / Überzahl</button><button type="button" data-v="zweikampf">Zweikampf</button><button type="button" data-v="torhueter">Torhüter</button><button type="button" data-v="aufwaermen">Aufwärmen</button></div></div><div class="frow" data-group="alter"><span class="mono">Alter</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="Kinder">Kinder</button><button type="button" data-v="Jugend">Jugend</button><button type="button" data-v="Erwachsene">Erwachsene</button></div></div><div class="frow" data-group="niveau"><span class="mono">Niveau</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="Anfänger">Anfänger</button><button type="button" data-v="Fortgeschrittene">Fortgeschrittene</button></div></div><div class="fstat mono"><span id="count"></span><button type="button" id="reset" hidden>Filter zurücksetzen</button></div></div>
-  <div class="grid">
-  <article class="card" data-num="50" data-views="0" data-such="#050 50 kopf hoch jugend erwachsene anfaenger stockhandling dribbeln mit blick nach oben" data-thema="stock" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
-  <a class="main" href="pdf/050-kopf-hoch.pdf" target="_blank" rel="noopener" data-count="dl/050-kopf-hoch.html" aria-label="PDF Kopf hoch laden">
-    <img src="img/050-kopf-hoch.png" alt="Übungsblatt Kopf hoch" loading="lazy">
-    <div class="meta">
-      <div class="mono">#050 // Jugend / Erwachsene / Anfänger</div>
-      <h2>Kopf hoch</h2>
-      <div class="tags mono"><span>Stockhandling</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–16</li><li><span>Dauer</span>8–10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">Reels auf Instagram</a>
-  </article>
-  <article class="card" data-num="49" data-views="135" data-such="#049 49 box-verteidigung jugend erwachsene fortgeschrittene taktik / ueberzahl als block verschieben, slot schuetzen" data-thema="taktik" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/049-box-verteidigung.pdf" target="_blank" rel="noopener" data-count="dl/049-box-verteidigung.html" aria-label="PDF Box-Verteidigung laden">
-    <img src="img/049-box-verteidigung.png" alt="Übungsblatt Box-Verteidigung" loading="lazy">
-    <div class="meta">
-      <div class="mono">#049 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Box-Verteidigung</h2>
-      <div class="tags mono"><span>Taktik / Überzahl</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 8</li><li><span>Dauer</span>12–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dg-irFrNNz4/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="48" data-views="345" data-such="#048 48 vier-tore-spiel kinder jugend anfaenger spielformen spiel auf die freie seite verlagern" data-thema="spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/048-vier-tore-spiel.pdf" target="_blank" rel="noopener" data-count="dl/048-vier-tore-spiel.html" aria-label="PDF Vier-Tore-Spiel laden">
-    <img src="img/048-vier-tore-spiel.png" alt="Übungsblatt Vier-Tore-Spiel" loading="lazy">
-    <div class="meta">
-      <div class="mono">#048 // Kinder / Jugend / Anfänger</div>
-      <h2>Vier-Tore-Spiel</h2>
-      <div class="tags mono"><span>Spielformen</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–8 (2 Teams)</li><li><span>Dauer</span>10–12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dg8EvjGhsVl/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="47" data-views="1053" data-such="#047 47 kreuzen mit uebergabe jugend erwachsene fortgeschrittene taktik / ueberzahl torabschluss verteidiger mit kreuzen ausspielen" data-thema="taktik schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/047-kreuzen-mit-uebergabe.pdf" target="_blank" rel="noopener" data-count="dl/047-kreuzen-mit-uebergabe.html" aria-label="PDF Kreuzen mit Übergabe laden">
-    <img src="img/047-kreuzen-mit-uebergabe.png" alt="Übungsblatt Kreuzen mit Übergabe" loading="lazy">
-    <div class="meta">
-      <div class="mono">#047 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Kreuzen mit Übergabe</h2>
-      <div class="tags mono"><span>Taktik / Überzahl</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–12</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dg5ZFCAhC_N/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="46" data-views="113" data-such="#046 46 ball gegen laeufer kinder jugend anfaenger passen spielformen schnell und genau passen" data-thema="passen spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/046-ball-gegen-laeufer.pdf" target="_blank" rel="noopener" data-count="dl/046-ball-gegen-laeufer.html" aria-label="PDF Ball gegen Läufer laden">
-    <img src="img/046-ball-gegen-laeufer.png" alt="Übungsblatt Ball gegen Läufer" loading="lazy">
-    <div class="meta">
-      <div class="mono">#046 // Kinder / Jugend / Anfänger</div>
-      <h2>Ball gegen Läufer</h2>
-      <div class="tags mono"><span>Passen</span><span>Spielformen</span></div>
-      <ul class="mono"><li><span>Spieler</span>10–14 (2 Teams)</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dg20SKuKGMH/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="45" data-views="52" data-such="#045 45 pass von hinter dem tor jugend erwachsene fortgeschrittene torabschluss passen ball hinter dem tor verfolgen" data-thema="schiessen passen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/045-pass-von-hinter-dem-tor.pdf" target="_blank" rel="noopener" data-count="dl/045-pass-von-hinter-dem-tor.html" aria-label="PDF Pass von hinter dem Tor laden">
-    <img src="img/045-pass-von-hinter-dem-tor.png" alt="Übungsblatt Pass von hinter dem Tor" loading="lazy">
-    <div class="meta">
-      <div class="mono">#045 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Pass von hinter dem Tor</h2>
-      <div class="tags mono"><span>Torabschluss</span><span>Passen</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–10</li><li><span>Dauer</span>10–12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dg0Pk7pM3nF/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="44" data-views="125" data-such="#044 44 ballraeuber jugend erwachsene anfaenger stockhandling zweikampf ballschutz unter druck" data-thema="stock zweikampf" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
-  <a class="main" href="pdf/044-ballraeuber.pdf" target="_blank" rel="noopener" data-count="dl/044-ballraeuber.html" aria-label="PDF Ballräuber laden">
-    <img src="img/044-ballraeuber.png" alt="Übungsblatt Ballräuber" loading="lazy">
-    <div class="meta">
-      <div class="mono">#044 // Jugend / Erwachsene / Anfänger</div>
-      <h2>Ballräuber</h2>
-      <div class="tags mono"><span>Stockhandling</span><span>Zweikampf</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–16</li><li><span>Dauer</span>8–10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dgxqszdyiys/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="43" data-views="101" data-such="#043 43 annehmen und drehen jugend erwachsene anfaenger torabschluss annahme mit ruecken zum tor" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
-  <a class="main" href="pdf/043-annehmen-und-drehen.pdf" target="_blank" rel="noopener" data-count="dl/043-annehmen-und-drehen.html" aria-label="PDF Annehmen und Drehen laden">
-    <img src="img/043-annehmen-und-drehen.png" alt="Übungsblatt Annehmen und Drehen" loading="lazy">
-    <div class="meta">
-      <div class="mono">#043 // Jugend / Erwachsene / Anfänger</div>
-      <h2>Annehmen und Drehen</h2>
-      <div class="tags mono"><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–12</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgvF_ElqBHt/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="42" data-views="137" data-such="#042 42 4 gegen 3 jugend erwachsene fortgeschrittene taktik / ueberzahl spielformen ueberzahl ausspielen" data-thema="taktik spielform" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/042-vier-gegen-drei.pdf" target="_blank" rel="noopener" data-count="dl/042-vier-gegen-drei.html" aria-label="PDF 4 gegen 3 laden">
-    <img src="img/042-vier-gegen-drei.png" alt="Übungsblatt 4 gegen 3" loading="lazy">
-    <div class="meta">
-      <div class="mono">#042 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>4 gegen 3</h2>
-      <div class="tags mono"><span>Taktik / Überzahl</span><span>Spielformen</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 7–14</li><li><span>Dauer</span>15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgshG5SiZSu/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="41" data-views="74" data-such="#041 41 ablenker vor dem tor jugend erwachsene fortgeschrittene torabschluss schuesse vor dem tor ablenken" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/041-ablenker.pdf" target="_blank" rel="noopener" data-count="dl/041-ablenker.html" aria-label="PDF Ablenker vor dem Tor laden">
-    <img src="img/041-ablenker.png" alt="Übungsblatt Ablenker vor dem Tor" loading="lazy">
-    <div class="meta">
-      <div class="mono">#041 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Ablenker vor dem Tor</h2>
-      <div class="tags mono"><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–10</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgqDLHAi-ej/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="40" data-views="62" data-such="#040 40 pass-tore in paaren kinder jugend anfaenger passen genaue paesse, raeume sehen" data-thema="passen" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/040-pass-tore.pdf" target="_blank" rel="noopener" data-count="dl/040-pass-tore.html" aria-label="PDF Pass-Tore in Paaren laden">
-    <img src="img/040-pass-tore.png" alt="Übungsblatt Pass-Tore in Paaren" loading="lazy">
-    <div class="meta">
-      <div class="mono">#040 // Kinder / Jugend / Anfänger</div>
-      <h2>Pass-Tore in Paaren</h2>
-      <div class="tags mono"><span>Passen</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–20, in Paaren</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgnXh1LucA0/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="39" data-views="55" data-such="#039 39 endzonen-spiel 3 gegen 3 jugend erwachsene anfaenger spielformen passen freilaufen und pass in die tiefe" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
-  <a class="main" href="pdf/039-endzonen-spiel.pdf" target="_blank" rel="noopener" data-count="dl/039-endzonen-spiel.html" aria-label="PDF Endzonen-Spiel 3 gegen 3 laden">
-    <img src="img/039-endzonen-spiel.png" alt="Übungsblatt Endzonen-Spiel 3 gegen 3" loading="lazy">
-    <div class="meta">
-      <div class="mono">#039 // Jugend / Erwachsene / Anfänger</div>
-      <h2>Endzonen-Spiel 3 gegen 3</h2>
-      <div class="tags mono"><span>Spielformen</span><span>Passen</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–12</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgkywtphLBY/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="38" data-views="43" data-such="#038 38 steilpass in den lauf jugend erwachsene fortgeschrittene passen torabschluss timing von steilpass und lauf" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/038-steilpass.pdf" target="_blank" rel="noopener" data-count="dl/038-steilpass.html" aria-label="PDF Steilpass in den Lauf laden">
-    <img src="img/038-steilpass.png" alt="Übungsblatt Steilpass in den Lauf" loading="lazy">
-    <div class="meta">
-      <div class="mono">#038 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Steilpass in den Lauf</h2>
-      <div class="tags mono"><span>Passen</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–14</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgiOCDmTTS5/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="37" data-views="41" data-such="#037 37 dribbel-fangen kinder jugend anfaenger stockhandling aufwaermen ballkontrolle unter druck" data-thema="stock aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/037-dribbel-fangen.pdf" target="_blank" rel="noopener" data-count="dl/037-dribbel-fangen.html" aria-label="PDF Dribbel-Fangen laden">
-    <img src="img/037-dribbel-fangen.png" alt="Übungsblatt Dribbel-Fangen" loading="lazy">
-    <div class="meta">
-      <div class="mono">#037 // Kinder / Jugend / Anfänger</div>
-      <h2>Dribbel-Fangen</h2>
-      <div class="tags mono"><span>Stockhandling</span><span>Aufwärmen</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–16</li><li><span>Dauer</span>8 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgfpMV_BrpW/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="36" data-views="60" data-such="#036 36 korridor-duell jugend erwachsene anfaenger zweikampf abdraengen und ball erobern" data-thema="zweikampf" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
-  <a class="main" href="pdf/036-korridor-duell.pdf" target="_blank" rel="noopener" data-count="dl/036-korridor-duell.html" aria-label="PDF Korridor-Duell laden">
-    <img src="img/036-korridor-duell.png" alt="Übungsblatt Korridor-Duell" loading="lazy">
-    <div class="meta">
-      <div class="mono">#036 // Jugend / Erwachsene / Anfänger</div>
-      <h2>Korridor-Duell</h2>
-      <div class="tags mono"><span>Zweikampf</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–12 (Paare)</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgdEVgAqY1C/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="35" data-views="89" data-such="#035 35 bauerntrick jugend erwachsene fortgeschrittene torhueter stockhandling pfostenwechsel und abschluss hinter dem tor" data-thema="torhueter stock" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/035-bauerntrick.pdf" target="_blank" rel="noopener" data-count="dl/035-bauerntrick.html" aria-label="PDF Bauerntrick laden">
-    <img src="img/035-bauerntrick.png" alt="Übungsblatt Bauerntrick" loading="lazy">
-    <div class="meta">
-      <div class="mono">#035 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Bauerntrick</h2>
-      <div class="tags mono"><span>Torhüter</span><span>Stockhandling</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–10</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgafjQkAHUy/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="34" data-views="62" data-such="#034 34 fuenf paesse jugend erwachsene anfaenger spielformen passen freilaufen und ball sichern" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
-  <a class="main" href="pdf/034-fuenf-paesse.pdf" target="_blank" rel="noopener" data-count="dl/034-fuenf-paesse.html" aria-label="PDF Fünf Pässe laden">
-    <img src="img/034-fuenf-paesse.png" alt="Übungsblatt Fünf Pässe" loading="lazy">
-    <div class="meta">
-      <div class="mono">#034 // Jugend / Erwachsene / Anfänger</div>
-      <h2>Fünf Pässe</h2>
-      <div class="tags mono"><span>Spielformen</span><span>Passen</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–12 (2 Teams)</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgX6z9UtwO7/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="33" data-views="135" data-such="#033 33 sichtblock jugend erwachsene fortgeschrittene torabschluss schuss am sichtblock vorbei" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/033-sichtblock.pdf" target="_blank" rel="noopener" data-count="dl/033-sichtblock.html" aria-label="PDF Sichtblock laden">
-    <img src="img/033-sichtblock.png" alt="Übungsblatt Sichtblock" loading="lazy">
-    <div class="meta">
-      <div class="mono">#033 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Sichtblock</h2>
-      <div class="tags mono"><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 7–12</li><li><span>Dauer</span>12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgVV9o8tFuY/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="32" data-views="116" data-such="#032 32 ampelspiel kinder jugend anfaenger stockhandling aufwaermen ballfuehrung und reaktion" data-thema="stock aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/032-ampelspiel.pdf" target="_blank" rel="noopener" data-count="dl/032-ampelspiel.html" aria-label="PDF Ampelspiel laden">
-    <img src="img/032-ampelspiel.png" alt="Übungsblatt Ampelspiel" loading="lazy">
-    <div class="meta">
-      <div class="mono">#032 // Kinder / Jugend / Anfänger</div>
-      <h2>Ampelspiel</h2>
-      <div class="tags mono"><span>Stockhandling</span><span>Aufwärmen</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–20, jeder mit Ball</li><li><span>Dauer</span>8 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgSxKk2hpbF/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="31" data-views="119" data-such="#031 31 passstern jugend erwachsene anfaenger passen genaue paesse, dann hinterher" data-thema="passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
-  <a class="main" href="pdf/031-passstern.pdf" target="_blank" rel="noopener" data-count="dl/031-passstern.html" aria-label="PDF Passstern laden">
-    <img src="img/031-passstern.png" alt="Übungsblatt Passstern" loading="lazy">
-    <div class="meta">
-      <div class="mono">#031 // Jugend / Erwachsene / Anfänger</div>
-      <h2>Passstern</h2>
-      <div class="tags mono"><span>Passen</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–15, auf 5 Stationen</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgQMd0mPyk5/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="30" data-views="76" data-such="#030 30 dribbel-kreuz kinder jugend anfaenger stockhandling ballfuehrung mit blick ins feld" data-thema="stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/030-dribbel-kreuz.pdf" target="_blank" rel="noopener" data-count="dl/030-dribbel-kreuz.html" aria-label="PDF Dribbel-Kreuz laden">
-    <img src="img/030-dribbel-kreuz.png" alt="Übungsblatt Dribbel-Kreuz" loading="lazy">
-    <div class="meta">
-      <div class="mono">#030 // Kinder / Jugend / Anfänger</div>
-      <h2>Dribbel-Kreuz</h2>
-      <div class="tags mono"><span>Stockhandling</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–20, jeder mit Ball</li><li><span>Dauer</span>8 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgNnnDKMy-B/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="29" data-views="89" data-such="#029 29 torhueter-faecher jugend erwachsene anfaenger torhueter torhueter: winkel verkuerzen nach jedem pass" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
-  <a class="main" href="pdf/029-torhueter-faecher.pdf" target="_blank" rel="noopener" data-count="dl/029-torhueter-faecher.html" aria-label="PDF Torhüter-Fächer laden">
-    <img src="img/029-torhueter-faecher.png" alt="Übungsblatt Torhüter-Fächer" loading="lazy">
-    <div class="meta">
-      <div class="mono">#029 // Jugend / Erwachsene / Anfänger</div>
-      <h2>Torhüter-Fächer</h2>
-      <div class="tags mono"><span>Torhüter</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 3–6 Schützen</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgLC5gBBVL7/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="28" data-views="131" data-such="#028 28 3 gegen 2 jugend erwachsene fortgeschrittene taktik / ueberzahl spielformen ueberzahl schnell ausspielen" data-thema="taktik spielform" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/028-ueberzahl-drei-gegen-zwei.pdf" target="_blank" rel="noopener" data-count="dl/028-ueberzahl-drei-gegen-zwei.html" aria-label="PDF 3 gegen 2 laden">
-    <img src="img/028-ueberzahl-drei-gegen-zwei.png" alt="Übungsblatt 3 gegen 2" loading="lazy">
-    <div class="meta">
-      <div class="mono">#028 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>3 gegen 2</h2>
-      <div class="tags mono"><span>Taktik / Überzahl</span><span>Spielformen</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 8–15</li><li><span>Dauer</span>12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgI6oHuodTd/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="27" data-views="143" data-such="#027 27 pass-gasse kinder jugend anfaenger passen aufwaermen saubere paesse unter bewegung" data-thema="passen aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/027-pass-gasse.pdf" target="_blank" rel="noopener" data-count="dl/027-pass-gasse.html" aria-label="PDF Pass-Gasse laden">
-    <img src="img/027-pass-gasse.png" alt="Übungsblatt Pass-Gasse" loading="lazy">
-    <div class="meta">
-      <div class="mono">#027 // Kinder / Jugend / Anfänger</div>
-      <h2>Pass-Gasse</h2>
-      <div class="tags mono"><span>Passen</span><span>Aufwärmen</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–20, in Paaren</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgGK475I67y/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="26" data-views="118" data-such="#026 26 nachschuss-duo jugend / erwachsene fortgeschrittene torabschluss abpraller verwerten, konsequent nachsetzen" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/026-nachschuss-duo.pdf" target="_blank" rel="noopener" data-count="dl/026-nachschuss-duo.html" aria-label="PDF Nachschuss-Duo laden">
-    <img src="img/026-nachschuss-duo.png" alt="Übungsblatt Nachschuss-Duo" loading="lazy">
-    <div class="meta">
-      <div class="mono">#026 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Nachschuss-Duo</h2>
-      <div class="tags mono"><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–12</li><li><span>Dauer</span>12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgDc9oeo9Qj/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="25" data-views="56" data-such="#025 25 ball-duell kinder / jugend anfaenger / fortgeschrittene zweikampf spielformen torabschluss antritt, zweikampf, abschluss unter druck" data-thema="zweikampf spielform schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/025-ball-duell.pdf" target="_blank" rel="noopener" data-count="dl/025-ball-duell.html" aria-label="PDF Ball-Duell laden">
-    <img src="img/025-ball-duell.png" alt="Übungsblatt Ball-Duell" loading="lazy">
-    <div class="meta">
-      <div class="mono">#025 // Kinder / Jugend / Anfänger / Fortgeschrittene</div>
-      <h2>Ball-Duell</h2>
-      <div class="tags mono"><span>Zweikampf</span><span>Spielformen</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–14</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DgAvlvHES9S/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="24" data-views="41" data-such="#024 24 huetchentore kinder jugend anfaenger stockhandling ballfuehrung mit blick nach vorn" data-thema="stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/024-huetchentore.pdf" target="_blank" rel="noopener" data-count="dl/024-huetchentore.html" aria-label="PDF Hütchentore laden">
-    <img src="img/024-huetchentore.png" alt="Übungsblatt Hütchentore" loading="lazy">
-    <div class="meta">
-      <div class="mono">#024 // Kinder / Jugend / Anfänger</div>
-      <h2>Hütchentore</h2>
-      <div class="tags mono"><span>Stockhandling</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–16, jeder mit Ball</li><li><span>Dauer</span>8 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Df-Kzv1FXt7/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="23" data-views="64" data-such="#023 23 schuss-halbkreis jugend / erwachsene fortgeschrittene torhueter torabschluss torhueter: winkel verkuerzen" data-thema="torhueter schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/023-schuss-halbkreis.pdf" target="_blank" rel="noopener" data-count="dl/023-schuss-halbkreis.html" aria-label="PDF Schuss-Halbkreis laden">
-    <img src="img/023-schuss-halbkreis.png" alt="Übungsblatt Schuss-Halbkreis" loading="lazy">
-    <div class="meta">
-      <div class="mono">#023 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Schuss-Halbkreis</h2>
-      <div class="tags mono"><span>Torhüter</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–12</li><li><span>Dauer</span>12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Df7mBsggrzb/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="22" data-views="59" data-such="#022 22 schwarz und weiss kinder / jugend anfaenger aufwaermen reaktion und antritt" data-thema="aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/022-schwarz-weiss.pdf" target="_blank" rel="noopener" data-count="dl/022-schwarz-weiss.html" aria-label="PDF Schwarz und Weiß laden">
-    <img src="img/022-schwarz-weiss.png" alt="Übungsblatt Schwarz und Weiß" loading="lazy">
-    <div class="meta">
-      <div class="mono">#022 // Kinder / Jugend / Anfänger</div>
-      <h2>Schwarz und Weiß</h2>
-      <div class="tags mono"><span>Aufwärmen</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–20 (2 Teams)</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Df5BM_3kaMS/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="21" data-views="114" data-such="#021 21 dreierwelle mit abschluss jugend / erwachsene fortgeschrittene passen torabschluss passen im vollen lauf" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/021-dreierwelle.pdf" target="_blank" rel="noopener" data-count="dl/021-dreierwelle.html" aria-label="PDF Dreierwelle mit Abschluss laden">
-    <img src="img/021-dreierwelle.png" alt="Übungsblatt Dreierwelle mit Abschluss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#021 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>Dreierwelle mit Abschluss</h2>
-      <div class="tags mono"><span>Passen</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–12</li><li><span>Dauer</span>12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Df2ca6xjN50/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="20" data-views="138" data-such="#020 20 linienball 3 gegen 3 kinder / jugend anfaenger spielformen freilaufen und spielverstaendnis" data-thema="spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/020-linienball.pdf" target="_blank" rel="noopener" data-count="dl/020-linienball.html" aria-label="PDF Linienball 3 gegen 3 laden">
-    <img src="img/020-linienball.png" alt="Übungsblatt Linienball 3 gegen 3" loading="lazy">
-    <div class="meta">
-      <div class="mono">#020 // Kinder / Jugend / Anfänger</div>
-      <h2>Linienball 3 gegen 3</h2>
-      <div class="tags mono"><span>Spielformen</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–12 (2–4 Teams)</li><li><span>Dauer</span>12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dfz3pzFlNS0/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="19" data-views="117" data-such="#019 19 spiegellauf in paaren kinder / jugend anfaenger aufwaermen beinarbeit und reaktion" data-thema="aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/019-spiegellauf.pdf" target="_blank" rel="noopener" data-count="dl/019-spiegellauf.html" aria-label="PDF Spiegellauf in Paaren laden">
-    <img src="img/019-spiegellauf.png" alt="Übungsblatt Spiegellauf in Paaren" loading="lazy">
-    <div class="meta">
-      <div class="mono">#019 // Kinder / Jugend / Anfänger</div>
-      <h2>Spiegellauf in Paaren</h2>
-      <div class="tags mono"><span>Aufwärmen</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–20 (in Paaren)</li><li><span>Dauer</span>8 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfxS1fZgAf4/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="18" data-views="119" data-such="#018 18 2 gegen 2 mit anspielern jugend / erwachsene fortgeschrittene spielformen passen freilaufen und doppelpass" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/018-zwei-gegen-zwei-anspieler.pdf" target="_blank" rel="noopener" data-count="dl/018-zwei-gegen-zwei-anspieler.html" aria-label="PDF 2 gegen 2 mit Anspielern laden">
-    <img src="img/018-zwei-gegen-zwei-anspieler.png" alt="Übungsblatt 2 gegen 2 mit Anspielern" loading="lazy">
-    <div class="meta">
-      <div class="mono">#018 // Jugend / Erwachsene / Fortgeschrittene</div>
-      <h2>2 gegen 2 mit Anspielern</h2>
-      <div class="tags mono"><span>Spielformen</span><span>Passen</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 8–12</li><li><span>Dauer</span>15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfuuCdNDP0N/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="17" data-views="108" data-such="#017 17 schusskarussell kinder / jugend anfaenger torabschluss stockhandling abschluss nach ballfuehrung" data-thema="schiessen stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
-  <a class="main" href="pdf/017-schusskarussell.pdf" target="_blank" rel="noopener" data-count="dl/017-schusskarussell.html" aria-label="PDF Schusskarussell laden">
-    <img src="img/017-schusskarussell.png" alt="Übungsblatt Schusskarussell" loading="lazy">
-    <div class="meta">
-      <div class="mono">#017 // Kinder / Jugend / Anfänger</div>
-      <h2>Schusskarussell</h2>
-      <div class="tags mono"><span>Torabschluss</span><span>Stockhandling</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–14</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfsJOyhnM2W/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="16" data-views="30" data-such="#016 16 fangen und abwurf torhueter jugend / erwachsene torhueter fangen und schnelle spieleroeffnung" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/016-fangen-abwurf.pdf" target="_blank" rel="noopener" data-count="dl/016-fangen-abwurf.html" aria-label="PDF Fangen und Abwurf laden">
-    <img src="img/016-fangen-abwurf.png" alt="Übungsblatt Fangen und Abwurf" loading="lazy">
-    <div class="meta">
-      <div class="mono">#016 // Torhüter / Jugend / Erwachsene</div>
-      <h2>Fangen und Abwurf</h2>
-      <div class="tags mono"><span>Torhüter</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 6–12</li><li><span>Dauer</span>12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dfpkc_TD-6l/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="15" data-views="110" data-such="#015 15 achter-staffel kinder anfaenger stockhandling aufwaermen ballfuehrung in engen kurven" data-thema="stock aufwaermen" data-alter="Kinder" data-niveau="Anfänger">
-  <a class="main" href="pdf/015-achter-staffel.pdf" target="_blank" rel="noopener" data-count="dl/015-achter-staffel.html" aria-label="PDF Achter-Staffel laden">
-    <img src="img/015-achter-staffel.png" alt="Übungsblatt Achter-Staffel" loading="lazy">
-    <div class="meta">
-      <div class="mono">#015 // Kinder / Anfänger</div>
-      <h2>Achter-Staffel</h2>
-      <div class="tags mono"><span>Stockhandling</span><span>Aufwärmen</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–20 (Teams à 3–4)</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dfm_p2zCP5B/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="14" data-views="79" data-such="#014 14 y-passform mit abschluss jugend erwachsene passen torabschluss passfolge mit torabschluss" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/014-y-passform.pdf" target="_blank" rel="noopener" data-count="dl/014-y-passform.html" aria-label="PDF Y-Passform mit Abschluss laden">
-    <img src="img/014-y-passform.png" alt="Übungsblatt Y-Passform mit Abschluss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#014 // Jugend / Erwachsene</div>
-      <h2>Y-Passform mit Abschluss</h2>
-      <div class="tags mono"><span>Passen</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–14</li><li><span>Dauer</span>15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dfka2U3lJqn/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="13" data-views="80" data-such="#013 13 3 gegen 3 mit konter jugend erwachsene spielformen taktik / ueberzahl umschalten nach ballgewinn" data-thema="spielform taktik" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/013-drei-gegen-drei-konter.pdf" target="_blank" rel="noopener" data-count="dl/013-drei-gegen-drei-konter.html" aria-label="PDF 3 gegen 3 mit Konter laden">
-    <img src="img/013-drei-gegen-drei-konter.png" alt="Übungsblatt 3 gegen 3 mit Konter" loading="lazy">
-    <div class="meta">
-      <div class="mono">#013 // Jugend / Erwachsene</div>
-      <h2>3 gegen 3 mit Konter</h2>
-      <div class="tags mono"><span>Spielformen</span><span>Taktik / Überzahl</span></div>
-      <ul class="mono"><li><span>Spieler</span>9–12 (3 Teams)</li><li><span>Dauer</span>15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/Dfh2D5JDaWf/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="12" data-views="110" data-such="#012 12 querpass und abschluss kinder jugend passen torabschluss abschluss nach querpass" data-thema="passen schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/012-querpass-abschluss.pdf" target="_blank" rel="noopener" data-count="dl/012-querpass-abschluss.html" aria-label="PDF Querpass und Abschluss laden">
-    <img src="img/012-querpass-abschluss.png" alt="Übungsblatt Querpass und Abschluss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#012 // Kinder / Jugend</div>
-      <h2>Querpass und Abschluss</h2>
-      <div class="tags mono"><span>Passen</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>8–16</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DffRQttARQC/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="11" data-views="72" data-such="#011 11 rondo 4 gegen 2 jugend erwachsene passen aufwaermen ball sicher halten" data-thema="passen aufwaermen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/011-rondo-vier-gegen-zwei.pdf" target="_blank" rel="noopener" data-count="dl/011-rondo-vier-gegen-zwei.html" aria-label="PDF Rondo 4 gegen 2 laden">
-    <img src="img/011-rondo-vier-gegen-zwei.png" alt="Übungsblatt Rondo 4 gegen 2" loading="lazy">
-    <div class="meta">
-      <div class="mono">#011 // Jugend / Erwachsene</div>
-      <h2>Rondo 4 gegen 2</h2>
-      <div class="tags mono"><span>Passen</span><span>Aufwärmen</span></div>
-      <ul class="mono"><li><span>Spieler</span>6 pro Gruppe</li><li><span>Dauer</span>10–12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfcseaUHBwL/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="10" data-views="113" data-such="#010 10 doppelte finte mit abschluss jugend erwachsene stockhandling torabschluss gegner ausspielen" data-thema="stock schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/010-finte-abschluss.pdf" target="_blank" rel="noopener" data-count="dl/010-finte-abschluss.html" aria-label="PDF Doppelte Finte mit Abschluss laden">
-    <img src="img/010-finte-abschluss.png" alt="Übungsblatt Doppelte Finte mit Abschluss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#010 // Jugend / Erwachsene</div>
-      <h2>Doppelte Finte mit Abschluss</h2>
-      <div class="tags mono"><span>Stockhandling</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>4–12</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfaI6-qASen/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="9" data-views="110" data-such="#009 9 koordinationsparcours mit abschluss kinder jugend aufwaermen stockhandling koordination unter ballkontrolle" data-thema="aufwaermen stock" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/009-koordinationsparcours.pdf" target="_blank" rel="noopener" data-count="dl/009-koordinationsparcours.html" aria-label="PDF Koordinationsparcours mit Abschluss laden">
-    <img src="img/009-koordinationsparcours.png" alt="Übungsblatt Koordinationsparcours mit Abschluss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#009 // Kinder / Jugend</div>
-      <h2>Koordinationsparcours mit Abschluss</h2>
-      <div class="tags mono"><span>Aufwärmen</span><span>Stockhandling</span></div>
-      <ul class="mono"><li><span>Spieler</span>4–12</li><li><span>Dauer</span>12 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfXoLxYk5Zc/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="8" data-views="122" data-such="#008 8 bandenpass mit abschluss kinder jugend passen torabschluss bande als mitspieler nutzen" data-thema="passen schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/008-bandenpass.pdf" target="_blank" rel="noopener" data-count="dl/008-bandenpass.html" aria-label="PDF Bandenpass mit Abschluss laden">
-    <img src="img/008-bandenpass.png" alt="Übungsblatt Bandenpass mit Abschluss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#008 // Kinder / Jugend</div>
-      <h2>Bandenpass mit Abschluss</h2>
-      <div class="tags mono"><span>Passen</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>4–12</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfVWKtNGeOU/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="7" data-views="116" data-such="#007 7 2 gegen 1 ueberzahl jugend erwachsene taktik / ueberzahl ueberzahl clever ausspielen" data-thema="taktik" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/007-zwei-gegen-eins.pdf" target="_blank" rel="noopener" data-count="dl/007-zwei-gegen-eins.html" aria-label="PDF 2 gegen 1 Überzahl laden">
-    <img src="img/007-zwei-gegen-eins.png" alt="Übungsblatt 2 gegen 1 Überzahl" loading="lazy">
-    <div class="meta">
-      <div class="mono">#007 // Jugend / Erwachsene</div>
-      <h2>2 gegen 1 Überzahl</h2>
-      <div class="tags mono"><span>Taktik / Überzahl</span></div>
-      <ul class="mono"><li><span>Spieler</span>6–12</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfSbDGamQq8/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="6" data-views="120" data-such="#006 6 pfosten zu pfosten torhueter jugend / erwachsene torhueter torhueter verschiebt" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/006-torhueter-verschieben.pdf" target="_blank" rel="noopener" data-count="dl/006-torhueter-verschieben.html" aria-label="PDF Pfosten zu Pfosten laden">
-    <img src="img/006-torhueter-verschieben.png" alt="Übungsblatt Pfosten zu Pfosten" loading="lazy">
-    <div class="meta">
-      <div class="mono">#006 // Torhüter / Jugend / Erwachsene</div>
-      <h2>Pfosten zu Pfosten</h2>
-      <div class="tags mono"><span>Torhüter</span></div>
-      <ul class="mono"><li><span>Spieler</span>1 Torhüter + 4–8</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfP7JhUEolT/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="5" data-views="115" data-such="#005 5 passquadrat mit nachlaufen aufwaermen alle niveaus passen aufwaermen passen in bewegung" data-thema="passen aufwaermen" data-alter="Kinder Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/005-passquadrat.pdf" target="_blank" rel="noopener" data-count="dl/005-passquadrat.html" aria-label="PDF Passquadrat mit Nachlaufen laden">
-    <img src="img/005-passquadrat.png" alt="Übungsblatt Passquadrat mit Nachlaufen" loading="lazy">
-    <div class="meta">
-      <div class="mono">#005 // Aufwärmen / Alle Niveaus</div>
-      <h2>Passquadrat mit Nachlaufen</h2>
-      <div class="tags mono"><span>Passen</span><span>Aufwärmen</span></div>
-      <ul class="mono"><li><span>Spieler</span>5–10</li><li><span>Dauer</span>8–10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfNa6gpgYXh/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="4" data-views="86" data-such="#004 4 1 gegen 1 aufs tor kinder jugend zweikampf torabschluss verteidiger ausspielen" data-thema="zweikampf schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/004-eins-gegen-eins.pdf" target="_blank" rel="noopener" data-count="dl/004-eins-gegen-eins.html" aria-label="PDF 1 gegen 1 aufs Tor laden">
-    <img src="img/004-eins-gegen-eins.png" alt="Übungsblatt 1 gegen 1 aufs Tor" loading="lazy">
-    <div class="meta">
-      <div class="mono">#004 // Kinder / Jugend</div>
-      <h2>1 gegen 1 aufs Tor</h2>
-      <div class="tags mono"><span>Zweikampf</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>4–12</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfKtF4bo1lx/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="3" data-views="56" data-such="#003 3 rueckpass und direktschuss jugend fortgeschrittene torabschluss passen direktabschluss" data-thema="schiessen passen" data-alter="Jugend" data-niveau="Fortgeschrittene">
-  <a class="main" href="pdf/003-rueckpass-direktschuss.pdf" target="_blank" rel="noopener" data-count="dl/003-rueckpass-direktschuss.html" aria-label="PDF Rückpass und Direktschuss laden">
-    <img src="img/003-rueckpass-direktschuss.png" alt="Übungsblatt Rückpass und Direktschuss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#003 // Jugend / Fortgeschrittene</div>
-      <h2>Rückpass und Direktschuss</h2>
-      <div class="tags mono"><span>Torabschluss</span><span>Passen</span></div>
-      <ul class="mono"><li><span>Spieler</span>4–12</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfIGmLitW3E/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="2" data-views="63" data-such="#002 2 slalom-dribbling mit torschuss kinder anfaenger stockhandling torabschluss ballfuehrung" data-thema="stock schiessen" data-alter="Kinder" data-niveau="Anfänger">
-  <a class="main" href="pdf/002-slalom-dribbling.pdf" target="_blank" rel="noopener" data-count="dl/002-slalom-dribbling.html" aria-label="PDF Slalom-Dribbling mit Torschuss laden">
-    <img src="img/002-slalom-dribbling.png" alt="Übungsblatt Slalom-Dribbling mit Torschuss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#002 // Kinder / Anfänger</div>
-      <h2>Slalom-Dribbling mit Torschuss</h2>
-      <div class="tags mono"><span>Stockhandling</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>4–12</li><li><span>Dauer</span>10 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfE1UjVtRV0/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
-  <article class="card" data-num="1" data-views="135" data-such="#001 1 doppelpass mit torabschluss anfaenger fortgeschrittene passen torabschluss pass in den lauf" data-thema="passen schiessen" data-alter="Kinder Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
-  <a class="main" href="pdf/001-doppelpass.pdf" target="_blank" rel="noopener" data-count="dl/001-doppelpass.html" aria-label="PDF Doppelpass mit Torabschluss laden">
-    <img src="img/001-doppelpass.png" alt="Übungsblatt Doppelpass mit Torabschluss" loading="lazy">
-    <div class="meta">
-      <div class="mono">#001 // Anfänger / Fortgeschrittene</div>
-      <h2>Doppelpass mit Torabschluss</h2>
-      <div class="tags mono"><span>Passen</span><span>Torabschluss</span></div>
-      <ul class="mono"><li><span>Spieler</span>4–12</li><li><span>Dauer</span>10–15 Min.</li></ul>
-      <span class="btn">PDF laden</span>
-    </div>
-  </a>
-  <a class="reel" href="https://www.instagram.com/reel/DfCmtGit3pk/" target="_blank" rel="noopener">Reel ansehen</a>
-  </article>
+  <header><a class="logo" href="/">// Floorball Training</a><nav><a href="/" class=on>Start</a><a href="/uebungen/">Übungen (50)</a></nav></header>
+  <div class="hero">
+    <p class="mono kicker">Kostenlos // für Trainer und Übungsleiter</p>
+    <h1>Floorball-Übungen <b>//</b> zum Ausdrucken</h1>
+    <p class="lead">Jeden Tag zeigen wir auf Instagram eine Floorball-Übung als kurzes, animiertes Reel. Hier bekommst du jede davon als Übungsblatt: Aufbau, Ablauf, Tipps und Steigerung auf einer Seite. Für Kinder, Jugend und Erwachsene.</p>
+    <div class="cta"><a class="pri" href="/uebungen/">Alle 50 Übungen ansehen →</a><a class="sec" href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">@floorball_uebungen folgen</a></div>
   </div>
-  <p class="empty lead" id="empty" hidden>Keine Übung passt zu Suche und Filter. Probier ein anderes Wort oder setz den Filter zurück.</p>
-  <nav class="pager mono" id="pager" hidden></nav>
-  <footer class="mono"><span>Übung des Tages</span><span>@floorball_uebungen</span></footer>
+
+  <div class="stats">
+    <div><b>50</b><span class="mono">Übungen</span></div>
+    <div><b>8</b><span class="mono">Themen</span></div>
+    <div><b>3</b><span class="mono">Altersklassen</span></div>
+    <div><b>0 €</b><span class="mono">Kostenlos als PDF</span></div>
+  </div>
+
+  <section>
+    <div class="sh"><h2>So funktioniert's</h2></div>
+    <div class="steps">
+      <div><b>01</b><h3>Reel ansehen</h3><p>Jeden Tag eine neue Übung auf Instagram, animiert auf der Taktiktafel. In einer Minute verstehst du den Ablauf.</p></div>
+      <div><b>02</b><h3>PDF laden</h3><p>Hier findest du das passende Übungsblatt. Filtere nach Thema, Alter und Niveau oder such direkt nach einer Übung.</p></div>
+      <div><b>03</b><h3>Ab in die Halle</h3><p>Ausdrucken, aufs Klemmbrett und los. Spielerzahl, Dauer und Material stehen schon drauf.</p></div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Neu <b>//</b> Übung des Tages</h2><a class="mono" href="/uebungen/">Alle Übungen →</a></div>
+    <div class="feat">
+      <a href="/pdf/050-kopf-hoch.pdf" target="_blank" rel="noopener" data-count="/dl/050-kopf-hoch.html"><img src="/img/start-050-kopf-hoch.png" alt="Übungsblatt Kopf hoch"></a>
+      <div>
+        <span class="mono">#050 // Jugend / Erwachsene / Anfänger</span>
+        <h3>Kopf hoch</h3>
+        <ul class="mono"><li><span>Spieler</span>6–16</li><li><span>Dauer</span>8–10 Min.</li><li><span>Ziel</span>Dribbeln mit Blick nach oben</li><li><span>Material</span>Bälle, 4 Hütchen</li></ul>
+        <div class="cta"><a class="pri" href="/pdf/050-kopf-hoch.pdf" target="_blank" rel="noopener" data-count="/dl/050-kopf-hoch.html">PDF laden</a><a class="sec" href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">▶&#xFE0E; Reel ansehen</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Beliebt</h2><a class="mono" href="/uebungen/#sort=beliebt">Mehr →</a></div>
+    <div class="mini">
+      <a href="/pdf/047-kreuzen-mit-uebergabe.pdf" target="_blank" rel="noopener" data-count="/dl/047-kreuzen-mit-uebergabe.html">
+        <img src="/img/047-kreuzen-mit-uebergabe.png" alt="" loading="lazy">
+        <div><span class="mono">#047 // Verteidiger mit Kreuzen ausspielen</span><h3>Kreuzen mit Übergabe</h3></div>
+      </a>
+      <a href="/pdf/048-vier-tore-spiel.pdf" target="_blank" rel="noopener" data-count="/dl/048-vier-tore-spiel.html">
+        <img src="/img/048-vier-tore-spiel.png" alt="" loading="lazy">
+        <div><span class="mono">#048 // Spiel auf die freie Seite verlagern</span><h3>Vier-Tore-Spiel</h3></div>
+      </a>
+      <a href="/pdf/027-pass-gasse.pdf" target="_blank" rel="noopener" data-count="/dl/027-pass-gasse.html">
+        <img src="/img/027-pass-gasse.png" alt="" loading="lazy">
+        <div><span class="mono">#027 // Saubere Pässe unter Bewegung</span><h3>Pass-Gasse</h3></div>
+      </a></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Nach Thema</h2></div>
+    <div class="tiles"><a href="/uebungen/#thema=passen"><b>Passen</b><span class="mono">17 Übungen</span></a><a href="/uebungen/#thema=schiessen"><b>Torabschluss</b><span class="mono">19 Übungen</span></a><a href="/uebungen/#thema=stock"><b>Stockhandling</b><span class="mono">12 Übungen</span></a><a href="/uebungen/#thema=spielform"><b>Spielformen</b><span class="mono">10 Übungen</span></a><a href="/uebungen/#thema=taktik"><b>Taktik / Überzahl</b><span class="mono">6 Übungen</span></a><a href="/uebungen/#thema=zweikampf"><b>Zweikampf</b><span class="mono">4 Übungen</span></a><a href="/uebungen/#thema=torhueter"><b>Torhüter</b><span class="mono">5 Übungen</span></a><a href="/uebungen/#thema=aufwaermen"><b>Aufwärmen</b><span class="mono">9 Übungen</span></a></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Für jedes Alter</h2></div>
+    <div class="tiles age"><a href="/uebungen/#alter=Kinder"><b>Kinder</b><span class="mono">21 Übungen</span><p>Spielformen, Staffeln und viel Ballkontakt. Spaß zuerst, Technik nebenbei.</p></a><a href="/uebungen/#alter=Jugend"><b>Jugend</b><span class="mono">48 Übungen</span><p>Technik festigen, Passen im Lauf, erste taktische Muster.</p></a><a href="/uebungen/#alter=Erwachsene"><b>Erwachsene</b><span class="mono">30 Übungen</span><p>Überzahl, Abschluss unter Druck und Spielzüge für das Team.</p></a></div>
+  </section>
+
+  <section>
+    <div class="sh"><h2>Was auf dem Blatt steht</h2></div>
+    <div class="sheet">
+      <ol>
+        <li><strong>Taktiktafel</strong>Aufstellung, Laufwege, Pässe und Schüsse auf einen Blick.</li>
+        <li><strong>Eckdaten</strong>Spielerzahl, Dauer, Ziel und Material.</li>
+        <li><strong>Ablauf</strong>Schritt für Schritt, passend zu den Ziffern in der Grafik.</li>
+        <li><strong>Darauf achten</strong>Die wichtigsten Coaching-Punkte für dich als Trainer.</li>
+        <li><strong>Steigerung</strong>Ideen, wie du die Übung schwerer machst.</li>
+      </ol>
+      <img src="/img/start-050-kopf-hoch.png" alt="Beispiel-Übungsblatt" loading="lazy">
+    </div>
+  </section>
+
+  <div class="band">
+    <h2>Jeden Tag <b>//</b> eine neue Übung</h2>
+    <div class="cta"><a class="pri" href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">Auf Instagram folgen</a><a class="sec" href="/uebungen/">Zu den Übungen</a></div>
+  </div>
+
+  <footer class="mono"><span>Übung des Tages</span><a href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">@floorball_uebungen</a></footer>
 </div>
 <script>
 document.addEventListener("click", function (e) {
@@ -742,103 +186,6 @@ document.addEventListener("click", function (e) {
   var f = document.createElement("iframe"); f.hidden = true; f.src = a.dataset.count;
   document.body.appendChild(f); setTimeout(function () { f.remove(); }, 8000);
 });
-</script>
-<script>var PER_PAGE = 10;
-(function () {
-  var cards = [].slice.call(document.querySelectorAll(".grid .card"));
-  if (!cards.length) return;
-  var groups = ["thema", "alter", "niveau"];
-  var st = { thema: [], alter: [], niveau: [], seite: 1, q: "", sort: "neu" };
-  var grid = document.querySelector(".grid"), q = document.getElementById("q"), sortBox = document.getElementById("sort");
-  function norm(t) { return t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/\s+/g, " ").trim(); }
-  var pager = document.getElementById("pager"), count = document.getElementById("count");
-  var empty = document.getElementById("empty"), reset = document.getElementById("reset");
-
-  function readHash() {
-    var p = {};
-    location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
-      var i = kv.indexOf("="); if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
-    });
-    groups.forEach(function (g) { st[g] = p[g] ? p[g].split(",") : []; });
-    st.seite = Math.max(1, parseInt(p.seite, 10) || 1);
-    st.q = p.q || ""; st.sort = p.sort === "beliebt" ? "beliebt" : "neu"; q.value = st.q;
-  }
-  function writeHash(push) {
-    var parts = [];
-    groups.forEach(function (g) { if (st[g].length) parts.push(g + "=" + st[g].map(encodeURIComponent).join(",")); });
-    if (st.q) parts.push("q=" + encodeURIComponent(st.q));
-    if (st.sort !== "neu") parts.push("sort=" + st.sort);
-    if (st.seite > 1) parts.push("seite=" + st.seite);
-    var url = location.pathname + location.search + (parts.length ? "#" + parts.join("&") : "");
-    history[push ? "pushState" : "replaceState"](null, "", url);
-  }
-  function btn(text, page, on, off) {
-    var b = document.createElement("button"); b.type = "button"; b.textContent = text;
-    if (on) b.className = "on"; if (off) b.disabled = true; else b.dataset.page = page;
-    pager.appendChild(b);
-  }
-  function apply() {
-    var words = norm(st.q).split(" ").filter(Boolean);
-    var order = cards.slice().sort(function (a, b) {
-      return (st.sort === "beliebt" ? (+b.dataset.views - +a.dataset.views) : 0) || (+b.dataset.num - +a.dataset.num);
-    });
-    order.forEach(function (c) { grid.appendChild(c); });
-    [].forEach.call(sortBox.children, function (b) { b.classList.toggle("on", b.dataset.s === st.sort); });
-    var hits = order.filter(function (c) {
-      if (!words.every(function (w) { return c.dataset.such.indexOf(w) >= 0; })) return false;
-      return groups.every(function (g) {
-        if (!st[g].length) return true;
-        var have = (c.dataset[g] || "").split(" ");
-        return st[g].some(function (v) { return have.indexOf(v) >= 0; });
-      });
-    });
-    var pages = Math.max(1, Math.ceil(hits.length / PER_PAGE));
-    if (st.seite > pages) st.seite = pages;
-    var from = (st.seite - 1) * PER_PAGE;
-    cards.forEach(function (c) { c.hidden = true; });
-    hits.slice(from, from + PER_PAGE).forEach(function (c) { c.hidden = false; });
-    groups.forEach(function (g) {
-      [].forEach.call(document.querySelectorAll('.frow[data-group="' + g + '"] button'), function (b) {
-        b.classList.toggle("on", b.dataset.v ? st[g].indexOf(b.dataset.v) >= 0 : !st[g].length);
-      });
-    });
-    var filtered = !!st.q || groups.some(function (g) { return st[g].length; });
-    count.textContent = hits.length + (hits.length === 1 ? " Übung" : " Übungen") + (pages > 1 ? " // Seite " + st.seite + " von " + pages : "");
-    reset.hidden = !filtered; empty.hidden = hits.length > 0;
-    pager.innerHTML = ""; pager.hidden = pages < 2;
-    if (pages > 1) {
-      btn("← Zurück", st.seite - 1, false, st.seite === 1);
-      for (var i = 1; i <= pages; i++) btn(String(i), i, i === st.seite, false);
-      btn("Weiter →", st.seite + 1, false, st.seite === pages);
-    }
-  }
-  document.getElementById("filter").addEventListener("click", function (e) {
-    var b = e.target.closest("button"); if (!b) return;
-    if (b.dataset.s) st.sort = b.dataset.s;
-    else if (b === reset) { groups.forEach(function (g) { st[g] = []; }); st.q = ""; q.value = ""; }
-    else {
-      var row = b.closest(".frow"); if (!row) return;
-      var g = row.dataset.group, v = b.dataset.v, i = st[g].indexOf(v);
-      if (!v) st[g] = [];                  // "Alle" hebt die Auswahl der Zeile auf
-      else if (i >= 0) st[g].splice(i, 1); // nochmal tippen = abwählen
-      else st[g].push(v);                  // mehrere pro Zeile möglich (oder-verknüpft)
-    }
-    st.seite = 1; apply(); writeHash(false);
-  });
-  pager.addEventListener("click", function (e) {
-    var b = e.target.closest("button[data-page]"); if (!b) return;
-    st.seite = +b.dataset.page; apply(); writeHash(true);
-    document.getElementById("filter").scrollIntoView({ behavior: "smooth" });
-  });
-  var timer;
-  q.addEventListener("input", function () {
-    clearTimeout(timer);
-    timer = setTimeout(function () { st.q = q.value.trim(); st.seite = 1; apply(); writeHash(false); }, 150);
-  });
-  q.addEventListener("keydown", function (e) { if (e.key === "Enter") q.blur(); });
-  window.addEventListener("popstate", function () { readHash(); apply(); });
-  readHash(); apply();
-})();
 </script>
 </body>
 </html>
