@@ -50,8 +50,8 @@
   @media (max-width: 600px) {
     .frow { display: block; }
     .frow > .mono { display: block; margin-bottom: 6px; }
-    .chips { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -16px; padding-right: 16px; }
-    .chips::-webkit-scrollbar { display: none; }
+    .chips { gap: 6px; }
+    .filters button { padding: 6px 8px; font-size: 11px; }
   }
 </style>
 <script>(function () { try {
@@ -584,7 +584,7 @@ document.addEventListener("click", function (e) {
   var cards = [].slice.call(document.querySelectorAll(".grid .card"));
   if (!cards.length) return;
   var groups = ["thema", "alter", "niveau"];
-  var st = { thema: "", alter: "", niveau: "", seite: 1 };
+  var st = { thema: [], alter: [], niveau: [], seite: 1 };
   var pager = document.getElementById("pager"), count = document.getElementById("count");
   var empty = document.getElementById("empty"), reset = document.getElementById("reset");
 
@@ -593,12 +593,12 @@ document.addEventListener("click", function (e) {
     location.hash.replace(/^#/, "").split("&").forEach(function (kv) {
       var i = kv.indexOf("="); if (i > 0) p[kv.slice(0, i)] = decodeURIComponent(kv.slice(i + 1));
     });
-    groups.forEach(function (g) { st[g] = p[g] || ""; });
+    groups.forEach(function (g) { st[g] = p[g] ? p[g].split(",") : []; });
     st.seite = Math.max(1, parseInt(p.seite, 10) || 1);
   }
   function writeHash(push) {
     var parts = [];
-    groups.forEach(function (g) { if (st[g]) parts.push(g + "=" + encodeURIComponent(st[g])); });
+    groups.forEach(function (g) { if (st[g].length) parts.push(g + "=" + st[g].map(encodeURIComponent).join(",")); });
     if (st.seite > 1) parts.push("seite=" + st.seite);
     var url = location.pathname + location.search + (parts.length ? "#" + parts.join("&") : "");
     history[push ? "pushState" : "replaceState"](null, "", url);
@@ -610,7 +610,11 @@ document.addEventListener("click", function (e) {
   }
   function apply() {
     var hits = cards.filter(function (c) {
-      return groups.every(function (g) { return !st[g] || (c.dataset[g] || "").split(" ").indexOf(st[g]) >= 0; });
+      return groups.every(function (g) {
+        if (!st[g].length) return true;
+        var have = (c.dataset[g] || "").split(" ");
+        return st[g].some(function (v) { return have.indexOf(v) >= 0; });
+      });
     });
     var pages = Math.max(1, Math.ceil(hits.length / PER_PAGE));
     if (st.seite > pages) st.seite = pages;
@@ -619,10 +623,10 @@ document.addEventListener("click", function (e) {
     hits.slice(from, from + PER_PAGE).forEach(function (c) { c.hidden = false; });
     groups.forEach(function (g) {
       [].forEach.call(document.querySelectorAll('.frow[data-group="' + g + '"] button'), function (b) {
-        b.classList.toggle("on", b.dataset.v === st[g]);
+        b.classList.toggle("on", b.dataset.v ? st[g].indexOf(b.dataset.v) >= 0 : !st[g].length);
       });
     });
-    var filtered = groups.some(function (g) { return st[g]; });
+    var filtered = groups.some(function (g) { return st[g].length; });
     count.textContent = hits.length + (hits.length === 1 ? " Übung" : " Übungen") + (pages > 1 ? " // Seite " + st.seite + " von " + pages : "");
     reset.hidden = !filtered; empty.hidden = hits.length > 0;
     pager.innerHTML = ""; pager.hidden = pages < 2;
@@ -634,8 +638,14 @@ document.addEventListener("click", function (e) {
   }
   document.getElementById("filter").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b === reset) groups.forEach(function (g) { st[g] = ""; });
-    else { var row = b.closest(".frow"); if (!row) return; st[row.dataset.group] = b.dataset.v; }
+    if (b === reset) groups.forEach(function (g) { st[g] = []; });
+    else {
+      var row = b.closest(".frow"); if (!row) return;
+      var g = row.dataset.group, v = b.dataset.v, i = st[g].indexOf(v);
+      if (!v) st[g] = [];                  // "Alle" hebt die Auswahl der Zeile auf
+      else if (i >= 0) st[g].splice(i, 1); // nochmal tippen = abwählen
+      else st[g].push(v);                  // mehrere pro Zeile möglich (oder-verknüpft)
+    }
     st.seite = 1; apply(); writeHash(false);
   });
   pager.addEventListener("click", function (e) {
