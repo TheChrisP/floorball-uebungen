@@ -28,10 +28,24 @@
   .meta li span { display: block; font-size: 10px; }
   .meta li { color: var(--fg); }
   .btn { display: inline-block; background: var(--fg); color: var(--bg); font-weight: 800; text-transform: uppercase; font-size: 13px; padding: 8px 14px; }
-  .card:hover .btn { background: #fff; }
+  .card .main:hover .btn { background: #fff; }
   footer { margin-top: 40px; border-top: 1px solid var(--line); padding-top: 12px; display: flex; justify-content: space-between; }
 
   .card[hidden] { display: none; }
+  .card { position: relative; }
+  .card .main { display: block; color: inherit; text-decoration: none; }
+  .card .reel { position: absolute; right: 16px; bottom: 16px; font-family: "JetBrains Mono", ui-monospace, monospace; text-transform: uppercase;
+    font-size: 12px; letter-spacing: .03em; color: var(--fg); text-decoration: none; border: 1px solid var(--line); padding: 8px 10px; }
+  .card .reel::before { content: "\25B6\FE0E  "; font-size: 10px; }
+  .card .reel:hover { border-color: var(--fg); }
+  .card .btn { display: block; width: max-content; line-height: 18px; }
+  .card .reel { line-height: 18px; padding: 7px 10px; }
+  .tools { display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .tools input { flex: 1 1 220px; min-width: 0; background: transparent; color: var(--fg); border: 1px solid var(--line); padding: 9px 12px;
+    font: 14px Inter, system-ui, sans-serif; border-radius: 0; -webkit-appearance: none; }
+  .tools input:focus { outline: none; border-color: var(--fg); }
+  .tools input::placeholder { color: var(--mute); }
+  .tools .chips { flex: 0 0 auto; }
   .filters { border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); padding: 14px 0 12px; margin: 0 0 20px; display: grid; gap: 10px; }
   .frow { display: flex; align-items: center; gap: 12px; }
   .frow > .mono { flex: 0 0 56px; }
@@ -65,9 +79,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
   <header><span>// Floorball Training</span><span class="mono">50 Übungen</span></header>
   <h1>Übungen <b>//</b> als PDF</h1>
   <p class="lead">Jede Übung aus den Reels als Übungsblatt zum Ausdrucken: Aufbau, Ablauf, Tipps und Steigerung. Kostenlos für Trainer und Übungsleiter.</p>
-  <div class="filters" id="filter"><div class="frow" data-group="thema"><span class="mono">Thema</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="passen">Passen</button><button type="button" data-v="schiessen">Torabschluss</button><button type="button" data-v="stock">Stockhandling</button><button type="button" data-v="spielform">Spielformen</button><button type="button" data-v="taktik">Taktik / Überzahl</button><button type="button" data-v="zweikampf">Zweikampf</button><button type="button" data-v="torhueter">Torhüter</button><button type="button" data-v="aufwaermen">Aufwärmen</button></div></div><div class="frow" data-group="alter"><span class="mono">Alter</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="Kinder">Kinder</button><button type="button" data-v="Jugend">Jugend</button><button type="button" data-v="Erwachsene">Erwachsene</button></div></div><div class="frow" data-group="niveau"><span class="mono">Niveau</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="Anfänger">Anfänger</button><button type="button" data-v="Fortgeschrittene">Fortgeschrittene</button></div></div><div class="fstat mono"><span id="count"></span><button type="button" id="reset" hidden>Filter zurücksetzen</button></div></div>
+  <div class="filters" id="filter"><div class="tools"><input type="search" id="q" placeholder="Übung suchen, z. B. Doppelpass, Torhüter, 3 gegen 2" aria-label="Übung suchen" autocomplete="off"><div class="chips" id="sort"><button type="button" data-s="neu" class="on">Neueste</button><button type="button" data-s="beliebt">Beliebteste</button></div></div><div class="frow" data-group="thema"><span class="mono">Thema</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="passen">Passen</button><button type="button" data-v="schiessen">Torabschluss</button><button type="button" data-v="stock">Stockhandling</button><button type="button" data-v="spielform">Spielformen</button><button type="button" data-v="taktik">Taktik / Überzahl</button><button type="button" data-v="zweikampf">Zweikampf</button><button type="button" data-v="torhueter">Torhüter</button><button type="button" data-v="aufwaermen">Aufwärmen</button></div></div><div class="frow" data-group="alter"><span class="mono">Alter</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="Kinder">Kinder</button><button type="button" data-v="Jugend">Jugend</button><button type="button" data-v="Erwachsene">Erwachsene</button></div></div><div class="frow" data-group="niveau"><span class="mono">Niveau</span><div class="chips"><button type="button" data-v="" class=on>Alle</button><button type="button" data-v="Anfänger">Anfänger</button><button type="button" data-v="Fortgeschrittene">Fortgeschrittene</button></div></div><div class="fstat mono"><span id="count"></span><button type="button" id="reset" hidden>Filter zurücksetzen</button></div></div>
   <div class="grid">
-  <a class="card" href="pdf/050-kopf-hoch.pdf" target="_blank" rel="noopener" data-count="dl/050-kopf-hoch.html" data-thema="stock" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <article class="card" data-num="50" data-views="0" data-such="#050 50 kopf hoch jugend erwachsene anfaenger stockhandling dribbeln mit blick nach oben" data-thema="stock" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="main" href="pdf/050-kopf-hoch.pdf" target="_blank" rel="noopener" data-count="dl/050-kopf-hoch.html" aria-label="PDF Kopf hoch laden">
     <img src="img/050-kopf-hoch.png" alt="Übungsblatt Kopf hoch" loading="lazy">
     <div class="meta">
       <div class="mono">#050 // Jugend / Erwachsene / Anfänger</div>
@@ -77,7 +92,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/049-box-verteidigung.pdf" target="_blank" rel="noopener" data-count="dl/049-box-verteidigung.html" data-thema="taktik" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/floorball_uebungen/" target="_blank" rel="noopener">Reels auf Instagram</a>
+  </article>
+  <article class="card" data-num="49" data-views="135" data-such="#049 49 box-verteidigung jugend erwachsene fortgeschrittene taktik / ueberzahl als block verschieben, slot schuetzen" data-thema="taktik" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/049-box-verteidigung.pdf" target="_blank" rel="noopener" data-count="dl/049-box-verteidigung.html" aria-label="PDF Box-Verteidigung laden">
     <img src="img/049-box-verteidigung.png" alt="Übungsblatt Box-Verteidigung" loading="lazy">
     <div class="meta">
       <div class="mono">#049 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -87,7 +105,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/048-vier-tore-spiel.pdf" target="_blank" rel="noopener" data-count="dl/048-vier-tore-spiel.html" data-thema="spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/Dg-irFrNNz4/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="48" data-views="345" data-such="#048 48 vier-tore-spiel kinder jugend anfaenger spielformen spiel auf die freie seite verlagern" data-thema="spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/048-vier-tore-spiel.pdf" target="_blank" rel="noopener" data-count="dl/048-vier-tore-spiel.html" aria-label="PDF Vier-Tore-Spiel laden">
     <img src="img/048-vier-tore-spiel.png" alt="Übungsblatt Vier-Tore-Spiel" loading="lazy">
     <div class="meta">
       <div class="mono">#048 // Kinder / Jugend / Anfänger</div>
@@ -97,7 +118,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/047-kreuzen-mit-uebergabe.pdf" target="_blank" rel="noopener" data-count="dl/047-kreuzen-mit-uebergabe.html" data-thema="taktik schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/Dg8EvjGhsVl/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="47" data-views="1053" data-such="#047 47 kreuzen mit uebergabe jugend erwachsene fortgeschrittene taktik / ueberzahl torabschluss verteidiger mit kreuzen ausspielen" data-thema="taktik schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/047-kreuzen-mit-uebergabe.pdf" target="_blank" rel="noopener" data-count="dl/047-kreuzen-mit-uebergabe.html" aria-label="PDF Kreuzen mit Übergabe laden">
     <img src="img/047-kreuzen-mit-uebergabe.png" alt="Übungsblatt Kreuzen mit Übergabe" loading="lazy">
     <div class="meta">
       <div class="mono">#047 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -107,7 +131,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/046-ball-gegen-laeufer.pdf" target="_blank" rel="noopener" data-count="dl/046-ball-gegen-laeufer.html" data-thema="passen spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/Dg5ZFCAhC_N/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="46" data-views="113" data-such="#046 46 ball gegen laeufer kinder jugend anfaenger passen spielformen schnell und genau passen" data-thema="passen spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/046-ball-gegen-laeufer.pdf" target="_blank" rel="noopener" data-count="dl/046-ball-gegen-laeufer.html" aria-label="PDF Ball gegen Läufer laden">
     <img src="img/046-ball-gegen-laeufer.png" alt="Übungsblatt Ball gegen Läufer" loading="lazy">
     <div class="meta">
       <div class="mono">#046 // Kinder / Jugend / Anfänger</div>
@@ -117,7 +144,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/045-pass-von-hinter-dem-tor.pdf" target="_blank" rel="noopener" data-count="dl/045-pass-von-hinter-dem-tor.html" data-thema="schiessen passen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/Dg20SKuKGMH/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="45" data-views="52" data-such="#045 45 pass von hinter dem tor jugend erwachsene fortgeschrittene torabschluss passen ball hinter dem tor verfolgen" data-thema="schiessen passen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/045-pass-von-hinter-dem-tor.pdf" target="_blank" rel="noopener" data-count="dl/045-pass-von-hinter-dem-tor.html" aria-label="PDF Pass von hinter dem Tor laden">
     <img src="img/045-pass-von-hinter-dem-tor.png" alt="Übungsblatt Pass von hinter dem Tor" loading="lazy">
     <div class="meta">
       <div class="mono">#045 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -127,7 +157,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/044-ballraeuber.pdf" target="_blank" rel="noopener" data-count="dl/044-ballraeuber.html" data-thema="stock zweikampf" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/Dg0Pk7pM3nF/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="44" data-views="125" data-such="#044 44 ballraeuber jugend erwachsene anfaenger stockhandling zweikampf ballschutz unter druck" data-thema="stock zweikampf" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="main" href="pdf/044-ballraeuber.pdf" target="_blank" rel="noopener" data-count="dl/044-ballraeuber.html" aria-label="PDF Ballräuber laden">
     <img src="img/044-ballraeuber.png" alt="Übungsblatt Ballräuber" loading="lazy">
     <div class="meta">
       <div class="mono">#044 // Jugend / Erwachsene / Anfänger</div>
@@ -137,7 +170,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/043-annehmen-und-drehen.pdf" target="_blank" rel="noopener" data-count="dl/043-annehmen-und-drehen.html" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/Dgxqszdyiys/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="43" data-views="101" data-such="#043 43 annehmen und drehen jugend erwachsene anfaenger torabschluss annahme mit ruecken zum tor" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="main" href="pdf/043-annehmen-und-drehen.pdf" target="_blank" rel="noopener" data-count="dl/043-annehmen-und-drehen.html" aria-label="PDF Annehmen und Drehen laden">
     <img src="img/043-annehmen-und-drehen.png" alt="Übungsblatt Annehmen und Drehen" loading="lazy">
     <div class="meta">
       <div class="mono">#043 // Jugend / Erwachsene / Anfänger</div>
@@ -147,7 +183,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/042-vier-gegen-drei.pdf" target="_blank" rel="noopener" data-count="dl/042-vier-gegen-drei.html" data-thema="taktik spielform" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DgvF_ElqBHt/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="42" data-views="137" data-such="#042 42 4 gegen 3 jugend erwachsene fortgeschrittene taktik / ueberzahl spielformen ueberzahl ausspielen" data-thema="taktik spielform" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/042-vier-gegen-drei.pdf" target="_blank" rel="noopener" data-count="dl/042-vier-gegen-drei.html" aria-label="PDF 4 gegen 3 laden">
     <img src="img/042-vier-gegen-drei.png" alt="Übungsblatt 4 gegen 3" loading="lazy">
     <div class="meta">
       <div class="mono">#042 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -157,7 +196,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/041-ablenker.pdf" target="_blank" rel="noopener" data-count="dl/041-ablenker.html" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DgshG5SiZSu/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="41" data-views="74" data-such="#041 41 ablenker vor dem tor jugend erwachsene fortgeschrittene torabschluss schuesse vor dem tor ablenken" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/041-ablenker.pdf" target="_blank" rel="noopener" data-count="dl/041-ablenker.html" aria-label="PDF Ablenker vor dem Tor laden">
     <img src="img/041-ablenker.png" alt="Übungsblatt Ablenker vor dem Tor" loading="lazy">
     <div class="meta">
       <div class="mono">#041 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -167,7 +209,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/040-pass-tore.pdf" target="_blank" rel="noopener" data-count="dl/040-pass-tore.html" data-thema="passen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgqDLHAi-ej/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="40" data-views="62" data-such="#040 40 pass-tore in paaren kinder jugend anfaenger passen genaue paesse, raeume sehen" data-thema="passen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/040-pass-tore.pdf" target="_blank" rel="noopener" data-count="dl/040-pass-tore.html" aria-label="PDF Pass-Tore in Paaren laden">
     <img src="img/040-pass-tore.png" alt="Übungsblatt Pass-Tore in Paaren" loading="lazy">
     <div class="meta">
       <div class="mono">#040 // Kinder / Jugend / Anfänger</div>
@@ -177,7 +222,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/039-endzonen-spiel.pdf" target="_blank" rel="noopener" data-count="dl/039-endzonen-spiel.html" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgnXh1LucA0/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="39" data-views="55" data-such="#039 39 endzonen-spiel 3 gegen 3 jugend erwachsene anfaenger spielformen passen freilaufen und pass in die tiefe" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="main" href="pdf/039-endzonen-spiel.pdf" target="_blank" rel="noopener" data-count="dl/039-endzonen-spiel.html" aria-label="PDF Endzonen-Spiel 3 gegen 3 laden">
     <img src="img/039-endzonen-spiel.png" alt="Übungsblatt Endzonen-Spiel 3 gegen 3" loading="lazy">
     <div class="meta">
       <div class="mono">#039 // Jugend / Erwachsene / Anfänger</div>
@@ -187,7 +235,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/038-steilpass.pdf" target="_blank" rel="noopener" data-count="dl/038-steilpass.html" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DgkywtphLBY/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="38" data-views="43" data-such="#038 38 steilpass in den lauf jugend erwachsene fortgeschrittene passen torabschluss timing von steilpass und lauf" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/038-steilpass.pdf" target="_blank" rel="noopener" data-count="dl/038-steilpass.html" aria-label="PDF Steilpass in den Lauf laden">
     <img src="img/038-steilpass.png" alt="Übungsblatt Steilpass in den Lauf" loading="lazy">
     <div class="meta">
       <div class="mono">#038 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -197,7 +248,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/037-dribbel-fangen.pdf" target="_blank" rel="noopener" data-count="dl/037-dribbel-fangen.html" data-thema="stock aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgiOCDmTTS5/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="37" data-views="41" data-such="#037 37 dribbel-fangen kinder jugend anfaenger stockhandling aufwaermen ballkontrolle unter druck" data-thema="stock aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/037-dribbel-fangen.pdf" target="_blank" rel="noopener" data-count="dl/037-dribbel-fangen.html" aria-label="PDF Dribbel-Fangen laden">
     <img src="img/037-dribbel-fangen.png" alt="Übungsblatt Dribbel-Fangen" loading="lazy">
     <div class="meta">
       <div class="mono">#037 // Kinder / Jugend / Anfänger</div>
@@ -207,7 +261,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/036-korridor-duell.pdf" target="_blank" rel="noopener" data-count="dl/036-korridor-duell.html" data-thema="zweikampf" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgfpMV_BrpW/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="36" data-views="60" data-such="#036 36 korridor-duell jugend erwachsene anfaenger zweikampf abdraengen und ball erobern" data-thema="zweikampf" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="main" href="pdf/036-korridor-duell.pdf" target="_blank" rel="noopener" data-count="dl/036-korridor-duell.html" aria-label="PDF Korridor-Duell laden">
     <img src="img/036-korridor-duell.png" alt="Übungsblatt Korridor-Duell" loading="lazy">
     <div class="meta">
       <div class="mono">#036 // Jugend / Erwachsene / Anfänger</div>
@@ -217,7 +274,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/035-bauerntrick.pdf" target="_blank" rel="noopener" data-count="dl/035-bauerntrick.html" data-thema="torhueter stock" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DgdEVgAqY1C/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="35" data-views="89" data-such="#035 35 bauerntrick jugend erwachsene fortgeschrittene torhueter stockhandling pfostenwechsel und abschluss hinter dem tor" data-thema="torhueter stock" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/035-bauerntrick.pdf" target="_blank" rel="noopener" data-count="dl/035-bauerntrick.html" aria-label="PDF Bauerntrick laden">
     <img src="img/035-bauerntrick.png" alt="Übungsblatt Bauerntrick" loading="lazy">
     <div class="meta">
       <div class="mono">#035 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -227,7 +287,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/034-fuenf-paesse.pdf" target="_blank" rel="noopener" data-count="dl/034-fuenf-paesse.html" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgafjQkAHUy/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="34" data-views="62" data-such="#034 34 fuenf paesse jugend erwachsene anfaenger spielformen passen freilaufen und ball sichern" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="main" href="pdf/034-fuenf-paesse.pdf" target="_blank" rel="noopener" data-count="dl/034-fuenf-paesse.html" aria-label="PDF Fünf Pässe laden">
     <img src="img/034-fuenf-paesse.png" alt="Übungsblatt Fünf Pässe" loading="lazy">
     <div class="meta">
       <div class="mono">#034 // Jugend / Erwachsene / Anfänger</div>
@@ -237,7 +300,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/033-sichtblock.pdf" target="_blank" rel="noopener" data-count="dl/033-sichtblock.html" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DgX6z9UtwO7/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="33" data-views="135" data-such="#033 33 sichtblock jugend erwachsene fortgeschrittene torabschluss schuss am sichtblock vorbei" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/033-sichtblock.pdf" target="_blank" rel="noopener" data-count="dl/033-sichtblock.html" aria-label="PDF Sichtblock laden">
     <img src="img/033-sichtblock.png" alt="Übungsblatt Sichtblock" loading="lazy">
     <div class="meta">
       <div class="mono">#033 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -247,7 +313,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/032-ampelspiel.pdf" target="_blank" rel="noopener" data-count="dl/032-ampelspiel.html" data-thema="stock aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgVV9o8tFuY/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="32" data-views="116" data-such="#032 32 ampelspiel kinder jugend anfaenger stockhandling aufwaermen ballfuehrung und reaktion" data-thema="stock aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/032-ampelspiel.pdf" target="_blank" rel="noopener" data-count="dl/032-ampelspiel.html" aria-label="PDF Ampelspiel laden">
     <img src="img/032-ampelspiel.png" alt="Übungsblatt Ampelspiel" loading="lazy">
     <div class="meta">
       <div class="mono">#032 // Kinder / Jugend / Anfänger</div>
@@ -257,7 +326,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/031-passstern.pdf" target="_blank" rel="noopener" data-count="dl/031-passstern.html" data-thema="passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgSxKk2hpbF/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="31" data-views="119" data-such="#031 31 passstern jugend erwachsene anfaenger passen genaue paesse, dann hinterher" data-thema="passen" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="main" href="pdf/031-passstern.pdf" target="_blank" rel="noopener" data-count="dl/031-passstern.html" aria-label="PDF Passstern laden">
     <img src="img/031-passstern.png" alt="Übungsblatt Passstern" loading="lazy">
     <div class="meta">
       <div class="mono">#031 // Jugend / Erwachsene / Anfänger</div>
@@ -267,7 +339,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/030-dribbel-kreuz.pdf" target="_blank" rel="noopener" data-count="dl/030-dribbel-kreuz.html" data-thema="stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgQMd0mPyk5/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="30" data-views="76" data-such="#030 30 dribbel-kreuz kinder jugend anfaenger stockhandling ballfuehrung mit blick ins feld" data-thema="stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/030-dribbel-kreuz.pdf" target="_blank" rel="noopener" data-count="dl/030-dribbel-kreuz.html" aria-label="PDF Dribbel-Kreuz laden">
     <img src="img/030-dribbel-kreuz.png" alt="Übungsblatt Dribbel-Kreuz" loading="lazy">
     <div class="meta">
       <div class="mono">#030 // Kinder / Jugend / Anfänger</div>
@@ -277,7 +352,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/029-torhueter-faecher.pdf" target="_blank" rel="noopener" data-count="dl/029-torhueter-faecher.html" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgNnnDKMy-B/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="29" data-views="89" data-such="#029 29 torhueter-faecher jugend erwachsene anfaenger torhueter torhueter: winkel verkuerzen nach jedem pass" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger">
+  <a class="main" href="pdf/029-torhueter-faecher.pdf" target="_blank" rel="noopener" data-count="dl/029-torhueter-faecher.html" aria-label="PDF Torhüter-Fächer laden">
     <img src="img/029-torhueter-faecher.png" alt="Übungsblatt Torhüter-Fächer" loading="lazy">
     <div class="meta">
       <div class="mono">#029 // Jugend / Erwachsene / Anfänger</div>
@@ -287,7 +365,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/028-ueberzahl-drei-gegen-zwei.pdf" target="_blank" rel="noopener" data-count="dl/028-ueberzahl-drei-gegen-zwei.html" data-thema="taktik spielform" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DgLC5gBBVL7/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="28" data-views="131" data-such="#028 28 3 gegen 2 jugend erwachsene fortgeschrittene taktik / ueberzahl spielformen ueberzahl schnell ausspielen" data-thema="taktik spielform" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/028-ueberzahl-drei-gegen-zwei.pdf" target="_blank" rel="noopener" data-count="dl/028-ueberzahl-drei-gegen-zwei.html" aria-label="PDF 3 gegen 2 laden">
     <img src="img/028-ueberzahl-drei-gegen-zwei.png" alt="Übungsblatt 3 gegen 2" loading="lazy">
     <div class="meta">
       <div class="mono">#028 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -297,7 +378,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/027-pass-gasse.pdf" target="_blank" rel="noopener" data-count="dl/027-pass-gasse.html" data-thema="passen aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgI6oHuodTd/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="27" data-views="143" data-such="#027 27 pass-gasse kinder jugend anfaenger passen aufwaermen saubere paesse unter bewegung" data-thema="passen aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/027-pass-gasse.pdf" target="_blank" rel="noopener" data-count="dl/027-pass-gasse.html" aria-label="PDF Pass-Gasse laden">
     <img src="img/027-pass-gasse.png" alt="Übungsblatt Pass-Gasse" loading="lazy">
     <div class="meta">
       <div class="mono">#027 // Kinder / Jugend / Anfänger</div>
@@ -307,7 +391,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/026-nachschuss-duo.pdf" target="_blank" rel="noopener" data-count="dl/026-nachschuss-duo.html" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DgGK475I67y/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="26" data-views="118" data-such="#026 26 nachschuss-duo jugend / erwachsene fortgeschrittene torabschluss abpraller verwerten, konsequent nachsetzen" data-thema="schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/026-nachschuss-duo.pdf" target="_blank" rel="noopener" data-count="dl/026-nachschuss-duo.html" aria-label="PDF Nachschuss-Duo laden">
     <img src="img/026-nachschuss-duo.png" alt="Übungsblatt Nachschuss-Duo" loading="lazy">
     <div class="meta">
       <div class="mono">#026 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -317,7 +404,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/025-ball-duell.pdf" target="_blank" rel="noopener" data-count="dl/025-ball-duell.html" data-thema="zweikampf spielform schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DgDc9oeo9Qj/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="25" data-views="56" data-such="#025 25 ball-duell kinder / jugend anfaenger / fortgeschrittene zweikampf spielformen torabschluss antritt, zweikampf, abschluss unter druck" data-thema="zweikampf spielform schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/025-ball-duell.pdf" target="_blank" rel="noopener" data-count="dl/025-ball-duell.html" aria-label="PDF Ball-Duell laden">
     <img src="img/025-ball-duell.png" alt="Übungsblatt Ball-Duell" loading="lazy">
     <div class="meta">
       <div class="mono">#025 // Kinder / Jugend / Anfänger / Fortgeschrittene</div>
@@ -327,7 +417,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/024-huetchentore.pdf" target="_blank" rel="noopener" data-count="dl/024-huetchentore.html" data-thema="stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DgAvlvHES9S/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="24" data-views="41" data-such="#024 24 huetchentore kinder jugend anfaenger stockhandling ballfuehrung mit blick nach vorn" data-thema="stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/024-huetchentore.pdf" target="_blank" rel="noopener" data-count="dl/024-huetchentore.html" aria-label="PDF Hütchentore laden">
     <img src="img/024-huetchentore.png" alt="Übungsblatt Hütchentore" loading="lazy">
     <div class="meta">
       <div class="mono">#024 // Kinder / Jugend / Anfänger</div>
@@ -337,7 +430,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/023-schuss-halbkreis.pdf" target="_blank" rel="noopener" data-count="dl/023-schuss-halbkreis.html" data-thema="torhueter schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/Df-Kzv1FXt7/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="23" data-views="64" data-such="#023 23 schuss-halbkreis jugend / erwachsene fortgeschrittene torhueter torabschluss torhueter: winkel verkuerzen" data-thema="torhueter schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/023-schuss-halbkreis.pdf" target="_blank" rel="noopener" data-count="dl/023-schuss-halbkreis.html" aria-label="PDF Schuss-Halbkreis laden">
     <img src="img/023-schuss-halbkreis.png" alt="Übungsblatt Schuss-Halbkreis" loading="lazy">
     <div class="meta">
       <div class="mono">#023 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -347,7 +443,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/022-schwarz-weiss.pdf" target="_blank" rel="noopener" data-count="dl/022-schwarz-weiss.html" data-thema="aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/Df7mBsggrzb/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="22" data-views="59" data-such="#022 22 schwarz und weiss kinder / jugend anfaenger aufwaermen reaktion und antritt" data-thema="aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/022-schwarz-weiss.pdf" target="_blank" rel="noopener" data-count="dl/022-schwarz-weiss.html" aria-label="PDF Schwarz und Weiß laden">
     <img src="img/022-schwarz-weiss.png" alt="Übungsblatt Schwarz und Weiß" loading="lazy">
     <div class="meta">
       <div class="mono">#022 // Kinder / Jugend / Anfänger</div>
@@ -357,7 +456,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/021-dreierwelle.pdf" target="_blank" rel="noopener" data-count="dl/021-dreierwelle.html" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/Df5BM_3kaMS/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="21" data-views="114" data-such="#021 21 dreierwelle mit abschluss jugend / erwachsene fortgeschrittene passen torabschluss passen im vollen lauf" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/021-dreierwelle.pdf" target="_blank" rel="noopener" data-count="dl/021-dreierwelle.html" aria-label="PDF Dreierwelle mit Abschluss laden">
     <img src="img/021-dreierwelle.png" alt="Übungsblatt Dreierwelle mit Abschluss" loading="lazy">
     <div class="meta">
       <div class="mono">#021 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -367,7 +469,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/020-linienball.pdf" target="_blank" rel="noopener" data-count="dl/020-linienball.html" data-thema="spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/Df2ca6xjN50/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="20" data-views="138" data-such="#020 20 linienball 3 gegen 3 kinder / jugend anfaenger spielformen freilaufen und spielverstaendnis" data-thema="spielform" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/020-linienball.pdf" target="_blank" rel="noopener" data-count="dl/020-linienball.html" aria-label="PDF Linienball 3 gegen 3 laden">
     <img src="img/020-linienball.png" alt="Übungsblatt Linienball 3 gegen 3" loading="lazy">
     <div class="meta">
       <div class="mono">#020 // Kinder / Jugend / Anfänger</div>
@@ -377,7 +482,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/019-spiegellauf.pdf" target="_blank" rel="noopener" data-count="dl/019-spiegellauf.html" data-thema="aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/Dfz3pzFlNS0/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="19" data-views="117" data-such="#019 19 spiegellauf in paaren kinder / jugend anfaenger aufwaermen beinarbeit und reaktion" data-thema="aufwaermen" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/019-spiegellauf.pdf" target="_blank" rel="noopener" data-count="dl/019-spiegellauf.html" aria-label="PDF Spiegellauf in Paaren laden">
     <img src="img/019-spiegellauf.png" alt="Übungsblatt Spiegellauf in Paaren" loading="lazy">
     <div class="meta">
       <div class="mono">#019 // Kinder / Jugend / Anfänger</div>
@@ -387,7 +495,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/018-zwei-gegen-zwei-anspieler.pdf" target="_blank" rel="noopener" data-count="dl/018-zwei-gegen-zwei-anspieler.html" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfxS1fZgAf4/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="18" data-views="119" data-such="#018 18 2 gegen 2 mit anspielern jugend / erwachsene fortgeschrittene spielformen passen freilaufen und doppelpass" data-thema="spielform passen" data-alter="Jugend Erwachsene" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/018-zwei-gegen-zwei-anspieler.pdf" target="_blank" rel="noopener" data-count="dl/018-zwei-gegen-zwei-anspieler.html" aria-label="PDF 2 gegen 2 mit Anspielern laden">
     <img src="img/018-zwei-gegen-zwei-anspieler.png" alt="Übungsblatt 2 gegen 2 mit Anspielern" loading="lazy">
     <div class="meta">
       <div class="mono">#018 // Jugend / Erwachsene / Fortgeschrittene</div>
@@ -397,7 +508,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/017-schusskarussell.pdf" target="_blank" rel="noopener" data-count="dl/017-schusskarussell.html" data-thema="schiessen stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DfuuCdNDP0N/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="17" data-views="108" data-such="#017 17 schusskarussell kinder / jugend anfaenger torabschluss stockhandling abschluss nach ballfuehrung" data-thema="schiessen stock" data-alter="Kinder Jugend" data-niveau="Anfänger">
+  <a class="main" href="pdf/017-schusskarussell.pdf" target="_blank" rel="noopener" data-count="dl/017-schusskarussell.html" aria-label="PDF Schusskarussell laden">
     <img src="img/017-schusskarussell.png" alt="Übungsblatt Schusskarussell" loading="lazy">
     <div class="meta">
       <div class="mono">#017 // Kinder / Jugend / Anfänger</div>
@@ -407,7 +521,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/016-fangen-abwurf.pdf" target="_blank" rel="noopener" data-count="dl/016-fangen-abwurf.html" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfsJOyhnM2W/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="16" data-views="30" data-such="#016 16 fangen und abwurf torhueter jugend / erwachsene torhueter fangen und schnelle spieleroeffnung" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/016-fangen-abwurf.pdf" target="_blank" rel="noopener" data-count="dl/016-fangen-abwurf.html" aria-label="PDF Fangen und Abwurf laden">
     <img src="img/016-fangen-abwurf.png" alt="Übungsblatt Fangen und Abwurf" loading="lazy">
     <div class="meta">
       <div class="mono">#016 // Torhüter / Jugend / Erwachsene</div>
@@ -417,7 +534,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/015-achter-staffel.pdf" target="_blank" rel="noopener" data-count="dl/015-achter-staffel.html" data-thema="stock aufwaermen" data-alter="Kinder" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/Dfpkc_TD-6l/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="15" data-views="110" data-such="#015 15 achter-staffel kinder anfaenger stockhandling aufwaermen ballfuehrung in engen kurven" data-thema="stock aufwaermen" data-alter="Kinder" data-niveau="Anfänger">
+  <a class="main" href="pdf/015-achter-staffel.pdf" target="_blank" rel="noopener" data-count="dl/015-achter-staffel.html" aria-label="PDF Achter-Staffel laden">
     <img src="img/015-achter-staffel.png" alt="Übungsblatt Achter-Staffel" loading="lazy">
     <div class="meta">
       <div class="mono">#015 // Kinder / Anfänger</div>
@@ -427,7 +547,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/014-y-passform.pdf" target="_blank" rel="noopener" data-count="dl/014-y-passform.html" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/Dfm_p2zCP5B/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="14" data-views="79" data-such="#014 14 y-passform mit abschluss jugend erwachsene passen torabschluss passfolge mit torabschluss" data-thema="passen schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/014-y-passform.pdf" target="_blank" rel="noopener" data-count="dl/014-y-passform.html" aria-label="PDF Y-Passform mit Abschluss laden">
     <img src="img/014-y-passform.png" alt="Übungsblatt Y-Passform mit Abschluss" loading="lazy">
     <div class="meta">
       <div class="mono">#014 // Jugend / Erwachsene</div>
@@ -437,7 +560,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/013-drei-gegen-drei-konter.pdf" target="_blank" rel="noopener" data-count="dl/013-drei-gegen-drei-konter.html" data-thema="spielform taktik" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/Dfka2U3lJqn/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="13" data-views="80" data-such="#013 13 3 gegen 3 mit konter jugend erwachsene spielformen taktik / ueberzahl umschalten nach ballgewinn" data-thema="spielform taktik" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/013-drei-gegen-drei-konter.pdf" target="_blank" rel="noopener" data-count="dl/013-drei-gegen-drei-konter.html" aria-label="PDF 3 gegen 3 mit Konter laden">
     <img src="img/013-drei-gegen-drei-konter.png" alt="Übungsblatt 3 gegen 3 mit Konter" loading="lazy">
     <div class="meta">
       <div class="mono">#013 // Jugend / Erwachsene</div>
@@ -447,7 +573,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/012-querpass-abschluss.pdf" target="_blank" rel="noopener" data-count="dl/012-querpass-abschluss.html" data-thema="passen schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/Dfh2D5JDaWf/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="12" data-views="110" data-such="#012 12 querpass und abschluss kinder jugend passen torabschluss abschluss nach querpass" data-thema="passen schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/012-querpass-abschluss.pdf" target="_blank" rel="noopener" data-count="dl/012-querpass-abschluss.html" aria-label="PDF Querpass und Abschluss laden">
     <img src="img/012-querpass-abschluss.png" alt="Übungsblatt Querpass und Abschluss" loading="lazy">
     <div class="meta">
       <div class="mono">#012 // Kinder / Jugend</div>
@@ -457,7 +586,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/011-rondo-vier-gegen-zwei.pdf" target="_blank" rel="noopener" data-count="dl/011-rondo-vier-gegen-zwei.html" data-thema="passen aufwaermen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DffRQttARQC/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="11" data-views="72" data-such="#011 11 rondo 4 gegen 2 jugend erwachsene passen aufwaermen ball sicher halten" data-thema="passen aufwaermen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/011-rondo-vier-gegen-zwei.pdf" target="_blank" rel="noopener" data-count="dl/011-rondo-vier-gegen-zwei.html" aria-label="PDF Rondo 4 gegen 2 laden">
     <img src="img/011-rondo-vier-gegen-zwei.png" alt="Übungsblatt Rondo 4 gegen 2" loading="lazy">
     <div class="meta">
       <div class="mono">#011 // Jugend / Erwachsene</div>
@@ -467,7 +599,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/010-finte-abschluss.pdf" target="_blank" rel="noopener" data-count="dl/010-finte-abschluss.html" data-thema="stock schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfcseaUHBwL/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="10" data-views="113" data-such="#010 10 doppelte finte mit abschluss jugend erwachsene stockhandling torabschluss gegner ausspielen" data-thema="stock schiessen" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/010-finte-abschluss.pdf" target="_blank" rel="noopener" data-count="dl/010-finte-abschluss.html" aria-label="PDF Doppelte Finte mit Abschluss laden">
     <img src="img/010-finte-abschluss.png" alt="Übungsblatt Doppelte Finte mit Abschluss" loading="lazy">
     <div class="meta">
       <div class="mono">#010 // Jugend / Erwachsene</div>
@@ -477,7 +612,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/009-koordinationsparcours.pdf" target="_blank" rel="noopener" data-count="dl/009-koordinationsparcours.html" data-thema="aufwaermen stock" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfaI6-qASen/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="9" data-views="110" data-such="#009 9 koordinationsparcours mit abschluss kinder jugend aufwaermen stockhandling koordination unter ballkontrolle" data-thema="aufwaermen stock" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/009-koordinationsparcours.pdf" target="_blank" rel="noopener" data-count="dl/009-koordinationsparcours.html" aria-label="PDF Koordinationsparcours mit Abschluss laden">
     <img src="img/009-koordinationsparcours.png" alt="Übungsblatt Koordinationsparcours mit Abschluss" loading="lazy">
     <div class="meta">
       <div class="mono">#009 // Kinder / Jugend</div>
@@ -487,7 +625,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/008-bandenpass.pdf" target="_blank" rel="noopener" data-count="dl/008-bandenpass.html" data-thema="passen schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfXoLxYk5Zc/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="8" data-views="122" data-such="#008 8 bandenpass mit abschluss kinder jugend passen torabschluss bande als mitspieler nutzen" data-thema="passen schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/008-bandenpass.pdf" target="_blank" rel="noopener" data-count="dl/008-bandenpass.html" aria-label="PDF Bandenpass mit Abschluss laden">
     <img src="img/008-bandenpass.png" alt="Übungsblatt Bandenpass mit Abschluss" loading="lazy">
     <div class="meta">
       <div class="mono">#008 // Kinder / Jugend</div>
@@ -497,7 +638,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/007-zwei-gegen-eins.pdf" target="_blank" rel="noopener" data-count="dl/007-zwei-gegen-eins.html" data-thema="taktik" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfVWKtNGeOU/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="7" data-views="116" data-such="#007 7 2 gegen 1 ueberzahl jugend erwachsene taktik / ueberzahl ueberzahl clever ausspielen" data-thema="taktik" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/007-zwei-gegen-eins.pdf" target="_blank" rel="noopener" data-count="dl/007-zwei-gegen-eins.html" aria-label="PDF 2 gegen 1 Überzahl laden">
     <img src="img/007-zwei-gegen-eins.png" alt="Übungsblatt 2 gegen 1 Überzahl" loading="lazy">
     <div class="meta">
       <div class="mono">#007 // Jugend / Erwachsene</div>
@@ -507,7 +651,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/006-torhueter-verschieben.pdf" target="_blank" rel="noopener" data-count="dl/006-torhueter-verschieben.html" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfSbDGamQq8/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="6" data-views="120" data-such="#006 6 pfosten zu pfosten torhueter jugend / erwachsene torhueter torhueter verschiebt" data-thema="torhueter" data-alter="Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/006-torhueter-verschieben.pdf" target="_blank" rel="noopener" data-count="dl/006-torhueter-verschieben.html" aria-label="PDF Pfosten zu Pfosten laden">
     <img src="img/006-torhueter-verschieben.png" alt="Übungsblatt Pfosten zu Pfosten" loading="lazy">
     <div class="meta">
       <div class="mono">#006 // Torhüter / Jugend / Erwachsene</div>
@@ -517,7 +664,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/005-passquadrat.pdf" target="_blank" rel="noopener" data-count="dl/005-passquadrat.html" data-thema="passen aufwaermen" data-alter="Kinder Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfP7JhUEolT/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="5" data-views="115" data-such="#005 5 passquadrat mit nachlaufen aufwaermen alle niveaus passen aufwaermen passen in bewegung" data-thema="passen aufwaermen" data-alter="Kinder Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/005-passquadrat.pdf" target="_blank" rel="noopener" data-count="dl/005-passquadrat.html" aria-label="PDF Passquadrat mit Nachlaufen laden">
     <img src="img/005-passquadrat.png" alt="Übungsblatt Passquadrat mit Nachlaufen" loading="lazy">
     <div class="meta">
       <div class="mono">#005 // Aufwärmen / Alle Niveaus</div>
@@ -527,7 +677,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/004-eins-gegen-eins.pdf" target="_blank" rel="noopener" data-count="dl/004-eins-gegen-eins.html" data-thema="zweikampf schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfNa6gpgYXh/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="4" data-views="86" data-such="#004 4 1 gegen 1 aufs tor kinder jugend zweikampf torabschluss verteidiger ausspielen" data-thema="zweikampf schiessen" data-alter="Kinder Jugend" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/004-eins-gegen-eins.pdf" target="_blank" rel="noopener" data-count="dl/004-eins-gegen-eins.html" aria-label="PDF 1 gegen 1 aufs Tor laden">
     <img src="img/004-eins-gegen-eins.png" alt="Übungsblatt 1 gegen 1 aufs Tor" loading="lazy">
     <div class="meta">
       <div class="mono">#004 // Kinder / Jugend</div>
@@ -537,7 +690,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/003-rueckpass-direktschuss.pdf" target="_blank" rel="noopener" data-count="dl/003-rueckpass-direktschuss.html" data-thema="schiessen passen" data-alter="Jugend" data-niveau="Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfKtF4bo1lx/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="3" data-views="56" data-such="#003 3 rueckpass und direktschuss jugend fortgeschrittene torabschluss passen direktabschluss" data-thema="schiessen passen" data-alter="Jugend" data-niveau="Fortgeschrittene">
+  <a class="main" href="pdf/003-rueckpass-direktschuss.pdf" target="_blank" rel="noopener" data-count="dl/003-rueckpass-direktschuss.html" aria-label="PDF Rückpass und Direktschuss laden">
     <img src="img/003-rueckpass-direktschuss.png" alt="Übungsblatt Rückpass und Direktschuss" loading="lazy">
     <div class="meta">
       <div class="mono">#003 // Jugend / Fortgeschrittene</div>
@@ -547,7 +703,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/002-slalom-dribbling.pdf" target="_blank" rel="noopener" data-count="dl/002-slalom-dribbling.html" data-thema="stock schiessen" data-alter="Kinder" data-niveau="Anfänger">
+  <a class="reel" href="https://www.instagram.com/reel/DfIGmLitW3E/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="2" data-views="63" data-such="#002 2 slalom-dribbling mit torschuss kinder anfaenger stockhandling torabschluss ballfuehrung" data-thema="stock schiessen" data-alter="Kinder" data-niveau="Anfänger">
+  <a class="main" href="pdf/002-slalom-dribbling.pdf" target="_blank" rel="noopener" data-count="dl/002-slalom-dribbling.html" aria-label="PDF Slalom-Dribbling mit Torschuss laden">
     <img src="img/002-slalom-dribbling.png" alt="Übungsblatt Slalom-Dribbling mit Torschuss" loading="lazy">
     <div class="meta">
       <div class="mono">#002 // Kinder / Anfänger</div>
@@ -557,7 +716,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
-  <a class="card" href="pdf/001-doppelpass.pdf" target="_blank" rel="noopener" data-count="dl/001-doppelpass.html" data-thema="passen schiessen" data-alter="Kinder Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="reel" href="https://www.instagram.com/reel/DfE1UjVtRV0/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
+  <article class="card" data-num="1" data-views="135" data-such="#001 1 doppelpass mit torabschluss anfaenger fortgeschrittene passen torabschluss pass in den lauf" data-thema="passen schiessen" data-alter="Kinder Jugend Erwachsene" data-niveau="Anfänger Fortgeschrittene">
+  <a class="main" href="pdf/001-doppelpass.pdf" target="_blank" rel="noopener" data-count="dl/001-doppelpass.html" aria-label="PDF Doppelpass mit Torabschluss laden">
     <img src="img/001-doppelpass.png" alt="Übungsblatt Doppelpass mit Torabschluss" loading="lazy">
     <div class="meta">
       <div class="mono">#001 // Anfänger / Fortgeschrittene</div>
@@ -567,8 +729,10 @@ var s = document.createElement("script"); s.defer = true; s.src = "/_vercel/insi
       <span class="btn">PDF laden</span>
     </div>
   </a>
+  <a class="reel" href="https://www.instagram.com/reel/DfCmtGit3pk/" target="_blank" rel="noopener">Reel ansehen</a>
+  </article>
   </div>
-  <p class="empty lead" id="empty" hidden>Keine Übung passt zu diesem Filter. Probier eine andere Kombination.</p>
+  <p class="empty lead" id="empty" hidden>Keine Übung passt zu Suche und Filter. Probier ein anderes Wort oder setz den Filter zurück.</p>
   <nav class="pager mono" id="pager" hidden></nav>
   <footer class="mono"><span>Übung des Tages</span><span>@floorball_uebungen</span></footer>
 </div>
@@ -584,7 +748,9 @@ document.addEventListener("click", function (e) {
   var cards = [].slice.call(document.querySelectorAll(".grid .card"));
   if (!cards.length) return;
   var groups = ["thema", "alter", "niveau"];
-  var st = { thema: [], alter: [], niveau: [], seite: 1 };
+  var st = { thema: [], alter: [], niveau: [], seite: 1, q: "", sort: "neu" };
+  var grid = document.querySelector(".grid"), q = document.getElementById("q"), sortBox = document.getElementById("sort");
+  function norm(t) { return t.toLowerCase().replace(/ä/g, "ae").replace(/ö/g, "oe").replace(/ü/g, "ue").replace(/ß/g, "ss").replace(/\s+/g, " ").trim(); }
   var pager = document.getElementById("pager"), count = document.getElementById("count");
   var empty = document.getElementById("empty"), reset = document.getElementById("reset");
 
@@ -595,10 +761,13 @@ document.addEventListener("click", function (e) {
     });
     groups.forEach(function (g) { st[g] = p[g] ? p[g].split(",") : []; });
     st.seite = Math.max(1, parseInt(p.seite, 10) || 1);
+    st.q = p.q || ""; st.sort = p.sort === "beliebt" ? "beliebt" : "neu"; q.value = st.q;
   }
   function writeHash(push) {
     var parts = [];
     groups.forEach(function (g) { if (st[g].length) parts.push(g + "=" + st[g].map(encodeURIComponent).join(",")); });
+    if (st.q) parts.push("q=" + encodeURIComponent(st.q));
+    if (st.sort !== "neu") parts.push("sort=" + st.sort);
     if (st.seite > 1) parts.push("seite=" + st.seite);
     var url = location.pathname + location.search + (parts.length ? "#" + parts.join("&") : "");
     history[push ? "pushState" : "replaceState"](null, "", url);
@@ -609,7 +778,14 @@ document.addEventListener("click", function (e) {
     pager.appendChild(b);
   }
   function apply() {
-    var hits = cards.filter(function (c) {
+    var words = norm(st.q).split(" ").filter(Boolean);
+    var order = cards.slice().sort(function (a, b) {
+      return (st.sort === "beliebt" ? (+b.dataset.views - +a.dataset.views) : 0) || (+b.dataset.num - +a.dataset.num);
+    });
+    order.forEach(function (c) { grid.appendChild(c); });
+    [].forEach.call(sortBox.children, function (b) { b.classList.toggle("on", b.dataset.s === st.sort); });
+    var hits = order.filter(function (c) {
+      if (!words.every(function (w) { return c.dataset.such.indexOf(w) >= 0; })) return false;
       return groups.every(function (g) {
         if (!st[g].length) return true;
         var have = (c.dataset[g] || "").split(" ");
@@ -626,7 +802,7 @@ document.addEventListener("click", function (e) {
         b.classList.toggle("on", b.dataset.v ? st[g].indexOf(b.dataset.v) >= 0 : !st[g].length);
       });
     });
-    var filtered = groups.some(function (g) { return st[g].length; });
+    var filtered = !!st.q || groups.some(function (g) { return st[g].length; });
     count.textContent = hits.length + (hits.length === 1 ? " Übung" : " Übungen") + (pages > 1 ? " // Seite " + st.seite + " von " + pages : "");
     reset.hidden = !filtered; empty.hidden = hits.length > 0;
     pager.innerHTML = ""; pager.hidden = pages < 2;
@@ -638,7 +814,8 @@ document.addEventListener("click", function (e) {
   }
   document.getElementById("filter").addEventListener("click", function (e) {
     var b = e.target.closest("button"); if (!b) return;
-    if (b === reset) groups.forEach(function (g) { st[g] = []; });
+    if (b.dataset.s) st.sort = b.dataset.s;
+    else if (b === reset) { groups.forEach(function (g) { st[g] = []; }); st.q = ""; q.value = ""; }
     else {
       var row = b.closest(".frow"); if (!row) return;
       var g = row.dataset.group, v = b.dataset.v, i = st[g].indexOf(v);
@@ -653,6 +830,12 @@ document.addEventListener("click", function (e) {
     st.seite = +b.dataset.page; apply(); writeHash(true);
     document.getElementById("filter").scrollIntoView({ behavior: "smooth" });
   });
+  var timer;
+  q.addEventListener("input", function () {
+    clearTimeout(timer);
+    timer = setTimeout(function () { st.q = q.value.trim(); st.seite = 1; apply(); writeHash(false); }, 150);
+  });
+  q.addEventListener("keydown", function (e) { if (e.key === "Enter") q.blur(); });
   window.addEventListener("popstate", function () { readHash(); apply(); });
   readHash(); apply();
 })();
